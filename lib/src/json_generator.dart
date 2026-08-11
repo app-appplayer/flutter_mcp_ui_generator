@@ -1222,6 +1222,27 @@ class MCPUIJsonGenerator {
     };
   }
 
+  /// The grouped form of the identity actions (§17.3.4): the subsystem is the
+  /// type and the operation goes in `action`.
+  ///
+  /// `identityPromoteAction` / `identityReleaseAction` above emit the dotted
+  /// spellings, which are what the spec's own examples use and what every
+  /// runtime accepts. This emits the canonical shape for a caller that wants
+  /// it — without it the grouped form was the one thing in §17.2.2 the
+  /// generator could not produce.
+  static Map<String, dynamic> identityAction({
+    required String action,
+    Map<String, dynamic>? onSuccess,
+    Map<String, dynamic>? onError,
+  }) {
+    return {
+      'type': 'identity',
+      'action': action,
+      if (onSuccess != null) 'onSuccess': onSuccess,
+      if (onError != null) 'onError': onError,
+    };
+  }
+
   /// Names the origin serving a definition (spec §1.9, `Origin` primitive).
   ///
   /// Deliberately open in the spec — `{connection: id}` is the shape defined

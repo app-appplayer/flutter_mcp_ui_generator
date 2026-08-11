@@ -138,10 +138,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_mcp_ui_core
-      sha256: "94d012657cfbeefabea7e90c7f9ae6142495e889970ce936731208f8592390c3"
+      sha256: c7ed690139b64a42e5680353bc2e4daebd0a1fc6b3ccab63a1e2f2346e25e1bd
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.1"
+    version: "0.6.4"
   flutter_test:
     dependency: "direct dev"
     description: flutter

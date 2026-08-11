@@ -1,3 +1,17 @@
+## [0.6.2] - 2026-08-11
+
+### `identityAction` — the one shape in §17.2.2 this package could not emit
+
+`identityPromoteAction` / `identityReleaseAction` emit the dotted spellings.
+§17.3.4 makes the grouped form (`{"type": "identity", "action": "promote"}`)
+the canonical one, and a caller wanting it had to hand-write the map.
+
+### Regenerated builders
+
+`widget_builders.g.dart` had not been regenerated since the registry declared
+`dataTable.onCellEdit` and `tree.onDrop`, so neither was emittable, and four
+parameter types had drifted from their declared shapes.
+
 ## [0.6.1] - 2026-08-07 — the sound and media actions are emittable
 
 `17_Naming.md §17.2.2` gained six action types and this package emitted none of
