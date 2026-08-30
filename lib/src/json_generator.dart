@@ -1381,6 +1381,78 @@ class MCPUIJsonGenerator {
     };
   }
 
+  /// Ask the host to take payment for a declared item
+  /// (spec § 4.24 — Payment Profile).
+  ///
+  /// There is no provider or address parameter because the document does not
+  /// choose them: the host assembles the payment address against the payment
+  /// surface it is configured for (spec § 7.3.5).
+  ///
+  /// [seller] is omitted where the receiving party is not the document's to
+  /// name — a document served by a device, where the host resolves the party
+  /// by verifying that device's identity (§ 4.24.2).
+  ///
+  /// [amount] is for items the payment surface prices as customer-entered
+  /// only — a tip, a donation, a counter total (§ 4.24.3). Major units,
+  /// greater than zero. Every other item is priced beside the item.
+  ///
+  /// [onSuccess] fires when the person comes back from the payment surface —
+  /// which is not the same as having paid (§ 4.24.4). Anything of value it
+  /// releases has to be confirmed server-side.
+  static Map<String, dynamic> paymentAction({
+    required String itemId,
+    String? seller,
+    num? amount,
+    Map<String, dynamic>? onSuccess,
+    Map<String, dynamic>? onError,
+  }) {
+    if (amount != null && amount <= 0) {
+      throw ArgumentError.value(amount, 'amount', 'must be greater than zero');
+    }
+    return {
+      'type': 'payment',
+      if (seller != null) 'seller': seller,
+      'itemId': itemId,
+      if (amount != null) 'amount': amount,
+      if (onSuccess != null) 'onSuccess': onSuccess,
+      if (onError != null) 'onError': onError,
+    };
+  }
+
+  /// Ask the host where this device is, once (spec § 4.25).
+  ///
+  /// [precision] is a **ceiling**, not a preference (§ 4.25.2): the host may
+  /// answer coarser and never finer. `coarse` is the default because most
+  /// questions are — an author who needs a building says so, and that is the
+  /// place anyone can weigh the ask.
+  ///
+  /// There is no continuous form to emit. § 4.25 defines one question and one
+  /// answer, and a document that could follow someone is a different power
+  /// from one that can ask where they are.
+  ///
+  /// [onError] receives a refusal too (`LOCATION_DENIED`). A document should
+  /// stay usable without a position: one that cannot be submitted because
+  /// someone declined has made the ask mandatory after the fact.
+  static Map<String, dynamic> locationAction({
+    String precision = 'coarse',
+    Map<String, dynamic>? onSuccess,
+    Map<String, dynamic>? onError,
+  }) {
+    if (precision != 'coarse' && precision != 'fine') {
+      throw ArgumentError.value(
+        precision,
+        'precision',
+        'must be "coarse" or "fine" (spec § 4.25.2)',
+      );
+    }
+    return {
+      'type': 'location',
+      'precision': precision,
+      if (onSuccess != null) 'onSuccess': onSuccess,
+      if (onError != null) 'onError': onError,
+    };
+  }
+
   /// Revoke previously-granted client permissions
   /// (spec § 4.14 — canonical grouped `permission` form).
   ///

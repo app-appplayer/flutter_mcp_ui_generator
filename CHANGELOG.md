@@ -1,3 +1,25 @@
+## [0.6.3] - 2026-08-23
+
+### Added — `JsonGenerator.locationAction` (UI DSL §4.25)
+
+- Emits the `location` action. `precision` defaults to `coarse` and rejects
+  anything but `coarse` / `fine`: the value is a ceiling the host honours, so a
+  spelling nobody recognises must fail where it is written rather than quietly
+  widen at the other end.
+- No continuous form is emitted, because §4.25 defines none.
+
+
+### `MCPUIJsonGenerator.paymentAction` (DSL §4.24)
+
+Emits `{type: 'payment', itemId, …}` with optional `seller`, `amount`,
+`onSuccess` and `onError`. There is no provider or address parameter, because
+a document does not choose them — the host assembles the address.
+
+`seller` is omitted where the receiving party is not the document's to name (a
+device-served document, where the host verifies the device instead). `amount`
+is for customer-priced items only and is rejected here when it is not
+positive — a price of zero caught at build time beats one caught at checkout.
+
 ## [0.6.2] - 2026-08-11
 
 ### `identityAction` — the one shape in §17.2.2 this package could not emit
