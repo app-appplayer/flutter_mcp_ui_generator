@@ -189,6 +189,31 @@ void main() {
       expect(s['fontSize'], equals(14));
       expect(s.containsKey('fontWeight'), isFalse);
     });
+    test('Line height goes out as the canonical lineHeight', () {
+      expect(MCPUIJsonGenerator.textStyle(fontSize: 57, lineHeight: 64),
+          {'fontSize': 57, 'lineHeight': 64});
+      expect(
+          MCPUIJsonGenerator.textStyle(lineHeight: 1.5), {'lineHeight': 1.5});
+    });
+
+    test('The legacy height is written as lineHeight, never as height', () {
+      // ignore: deprecated_member_use_from_same_package
+      final small = MCPUIJsonGenerator.textStyle(fontSize: 20, height: 1.25);
+      expect(small, {'fontSize': 20, 'lineHeight': 1.25});
+      // A multiplier of 16 or more would read as px under lineHeight, so it
+      // goes out as the px it means.
+      // ignore: deprecated_member_use_from_same_package
+      final big = MCPUIJsonGenerator.textStyle(fontSize: 2, height: 20);
+      expect(big, {'fontSize': 2, 'lineHeight': 40});
+      // ignore: deprecated_member_use_from_same_package
+      expect(MCPUIJsonGenerator.textStyle(height: 20), {'height': 20});
+    });
+
+    test('lineHeight wins over height', () {
+      // ignore: deprecated_member_use_from_same_package
+      expect(MCPUIJsonGenerator.textStyle(lineHeight: 30, height: 1.2),
+          {'lineHeight': 30});
+    });
   });
 
   // TC-115: MCPUIJsonGenerator.edgeInsets

@@ -1,3 +1,14 @@
+## [0.6.4] - 2026-09-28
+
+### Changed
+- `MCPUIJsonGenerator.textStyle` emits line height as `lineHeight`, the
+  canonical name in spec 1.4 (§5.4.2: below 16 a multiplier, 16 and above
+  px). It takes a `lineHeight` argument; `height` is deprecated — still
+  accepted, and written as `lineHeight` (the same multiplier below 16,
+  converted to px when `fontSize` is given), so generated documents no longer
+  carry the legacy name (§17.3.2).
+- Requires `flutter_mcp_ui_core` ^0.6.7 and `mcp_bundle` ^0.4.10.
+
 ## [0.6.3] - 2026-08-23
 
 ### Added — `JsonGenerator.locationAction` (UI DSL §4.25)

@@ -138,10 +138,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_mcp_ui_core
-      sha256: ad3ebc64fe9c7d63154844fff7be2323a7bf0507abb2693f146d89e4f3731d8e
+      sha256: a41a3f9d814f1ca62644f7d2486e24ae309e75a476be02875f3d9ea7280f5677
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.5"
+    version: "0.6.7"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -271,10 +271,10 @@ packages:
     dependency: "direct main"
     description:
       name: mcp_bundle
-      sha256: d6377c786ae336543a0f07e504ef9455e7dbe46cdf5a3dc97a29d8090016673c
+      sha256: b0d8a4e089511ca23f262f35af2440ed2fed13d0e7b6c47c96a757eba6e78da3
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.9"
+    version: "0.4.10"
   meta:
     dependency: "direct main"
     description:

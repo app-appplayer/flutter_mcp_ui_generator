@@ -1854,6 +1854,15 @@ class MCPUIJsonGenerator {
 
   // ===== Style Builders =====
 
+  /// A `TextStyle` map. Line height goes out as `lineHeight`, the canonical
+  /// name (spec 1.4 §5.4.2): below 16 a multiplier of `fontSize`, 16 and
+  /// above logical px.
+  ///
+  /// [height] is the legacy name (§17.3.2) and always a multiplier. It is
+  /// accepted and written as `lineHeight` — as the same multiplier when below
+  /// 16, or converted to px when [fontSize] is known — and only kept as
+  /// `height` when neither form can carry it. [lineHeight] wins when both are
+  /// given.
   static Map<String, dynamic> textStyle({
     double? fontSize,
     String? fontWeight,
@@ -1861,9 +1870,19 @@ class MCPUIJsonGenerator {
     String? color,
     double? letterSpacing,
     double? wordSpacing,
+    double? lineHeight,
+    @Deprecated('Use lineHeight — the canonical name (spec 1.4 §17.3.2)')
     double? height,
     String? decoration,
   }) {
+    final canonical = lineHeight ??
+        (height == null
+            ? null
+            : height < 16
+                ? height
+                : fontSize != null
+                    ? height * fontSize
+                    : null);
     return {
       if (fontSize != null) 'fontSize': fontSize,
       if (fontWeight != null) 'fontWeight': fontWeight,
@@ -1871,7 +1890,8 @@ class MCPUIJsonGenerator {
       if (color != null) 'color': color,
       if (letterSpacing != null) 'letterSpacing': letterSpacing,
       if (wordSpacing != null) 'wordSpacing': wordSpacing,
-      if (height != null) 'height': height,
+      if (canonical != null) 'lineHeight': canonical,
+      if (canonical == null && height != null) 'height': height,
       if (decoration != null) 'decoration': decoration,
     };
   }
