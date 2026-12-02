@@ -1,3 +1,8 @@
+## [0.7.1] - 2026-12-02
+
+### Changed
+- `mcp_bundle` floor raised to `^0.4.16` (expression integer literals are integers).
+
 ## [0.7.0] - 2026-11-30
 
 ### Breaking

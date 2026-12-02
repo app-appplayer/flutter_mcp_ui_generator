@@ -1,6 +1,6 @@
 name: flutter_mcp_ui_generator
 description: JSON generation tools for Flutter MCP UI Renderer. Create UI definitions programmatically with templates and fluent API.
-version: 0.7.0
+version: 0.7.1
 homepage: https://app-appplayer.github.io/makemind
 repository: https://github.com/app-appplayer/flutter_mcp_ui_generator
 issue_tracker: https://github.com/app-appplayer/flutter_mcp_ui_generator/issues
@@ -13,7 +13,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_mcp_ui_core: ^0.7.0
-  mcp_bundle: ^0.4.14
+  mcp_bundle: ^0.4.16
   meta: ^1.9.0
 
 dev_dependencies:

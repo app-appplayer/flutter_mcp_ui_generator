@@ -295,10 +295,10 @@ packages:
     dependency: "direct main"
     description:
       name: mcp_bundle
-      sha256: "2befabe5bedffa6c2837833fa09727f42f9a1669f4eee3c9593642dc908a406f"
+      sha256: c310e150e3d350ad18c66dc729242ea3ea97cb62e55f7ff28465200851ed6a77
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.15"
+    version: "0.4.16"
   meta:
     dependency: "direct main"
     description:
