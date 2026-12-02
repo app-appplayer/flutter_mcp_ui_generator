@@ -25,7 +25,7 @@ void main() {
   // Create application with theme
   final app = MCPUIJsonGenerator.application(
     title: 'Themed App',
-    version: '1.0.0',
+    version: '1.4',
     theme: myTheme,
     routes: {
       '/home': {'uri': 'ui://pages/home'},
@@ -80,7 +80,7 @@ void main() {
 
   final complexApp = MCPUIBuilder.application(
     title: 'Complex Themed App',
-    version: '1.0.0',
+    version: '1.4',
   )
       .themeMode('light')
       .themeColors({
@@ -115,7 +115,7 @@ void main() {
 
   final dualThemeApp = MCPUIJsonGenerator.application(
     title: 'Dual Theme App',
-    version: '1.0.0',
+    version: '1.4',
     theme: MCPUIJsonGenerator.theme(
       mode: MCPUIJsonGenerator.binding('app.themeMode'),
       light: {

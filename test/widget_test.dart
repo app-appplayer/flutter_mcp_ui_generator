@@ -282,7 +282,7 @@ void main() {
       );
 
       expect(widget['type'], equals('text'));
-      expect(widget['content'], equals('Hello World'));
+      expect(widget['text'], equals('Hello World'));
       expect(widget['style'], isA<Map>());
       expect(widget['textAlign'], equals('center'));
       expect(widget['maxLines'], equals(2));

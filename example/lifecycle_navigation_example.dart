@@ -59,7 +59,7 @@ void main() {
   // Example 2: Application with drawer navigation
   final appWithDrawer = MCPUIJsonGenerator.application(
     title: 'Drawer Navigation App',
-    version: '1.0.0',
+    version: '1.4',
     navigation: MCPUIJsonGenerator.drawerNavigation(
       header: MCPUIJsonGenerator.container(
         padding: MCPUIJsonGenerator.edgeInsets(all: 16),
@@ -141,7 +141,7 @@ void main() {
   // Example 3: Application with tabs navigation
   final appWithTabs = MCPUIJsonGenerator.application(
     title: 'Tabs Navigation App',
-    version: '1.0.0',
+    version: '1.4',
     navigation: MCPUIJsonGenerator.tabsNavigation(
       tabs: [
         MCPUIJsonGenerator.tabItem(

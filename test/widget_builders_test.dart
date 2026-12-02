@@ -97,4 +97,51 @@ void main() {
       }
     });
   });
+  group('nested and list-item properties', () {
+    test('a dotted property is written into the object it names', () {
+      final m = MCPUIWidgetBuilders.chart(
+        chartType: 'line',
+        data: const {'labels': <String>[], 'datasets': <Object>[]},
+        options_legend_position: 'bottom',
+        options_yAxis_min: 400,
+        options_curve: 'monotone',
+      );
+      expect(m['options'], {
+        'legend': {'position': 'bottom'},
+        'yAxis': {'min': 400},
+        'curve': 'monotone',
+      });
+      expect(m.keys.where((k) => k.contains('.')), isEmpty,
+          reason: 'a flat "options.legend.position" key is read by nobody');
+    });
+
+    test('it merges with an object passed whole, without changing it', () {
+      final options = <String, dynamic>{
+        'responsive': false,
+        'legend': {'position': 'top'},
+      };
+      final m = MCPUIWidgetBuilders.chart(
+        chartType: 'bar',
+        data: const <Object>[],
+        options: options,
+        options_legend_position: 'none',
+      );
+      expect(m['options'], {
+        'responsive': false,
+        'legend': {'position': 'none'},
+      });
+      expect(options['legend'], {'position': 'top'});
+    });
+
+    test('list-item fields are not parameters and emit no keys', () {
+      final m = MCPUIWidgetBuilders.dataTable(
+        columns: const [
+          {'key': 'name', 'label': 'Name'},
+        ],
+        rows: const <Object>[],
+      );
+      expect(m['columns'], hasLength(1));
+      expect(m.keys.where((k) => k.contains('[]')), isEmpty);
+    });
+  });
 }

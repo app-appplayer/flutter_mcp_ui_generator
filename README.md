@@ -32,7 +32,7 @@ final home = MCPUIJsonGenerator.page(
 
 final app = MCPUIJsonGenerator.application(
   title: 'My App',
-  version: '1.0.0',
+  version: '1.4',
   routes: {'/': 'ui://pages/home'},
   theme: MCPUIJsonGenerator.themeDefinition(
     color: MCPUIJsonGenerator.themeColors(seed: '#3F51B5'),
@@ -41,6 +41,12 @@ final app = MCPUIJsonGenerator.application(
   ).toJson(),
 );
 ```
+
+## Learn more
+
+- **Samples** — runnable examples: [github.com/makemind-academy](https://github.com/makemind-academy)
+- **Lessons** — step-by-step courses: [academy.makemind.dev](https://academy.makemind.dev)
+- **Magazine** — articles and case studies: [makemind.dev](https://makemind.dev)
 
 ## Support
 

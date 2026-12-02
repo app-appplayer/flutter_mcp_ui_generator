@@ -1,7 +1,7 @@
 {
   "type": "application",
   "title": "Multi-Page Demo App",
-  "version": "1.0.0",
+  "version": "1.4",
   "routes": {
     "/home": "ui://pages/home",
     "/profile": "ui://pages/profile",

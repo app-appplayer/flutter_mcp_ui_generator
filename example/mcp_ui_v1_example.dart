@@ -266,7 +266,7 @@ void _generateCompliantApplication() {
 
   final compliantApp = MCPUIJsonGenerator.application(
     title: 'MCP UI v1.0 Demo',
-    version: '1.0.0',
+    version: '1.4',
     routes: {
       '/': 'ui://pages/home',
       '/settings': 'ui://pages/settings',

@@ -14,6 +14,7 @@ analyzer:
     - example/theme_example.dart
     - example/lifecycle_navigation_example.dart
     - tools/**
+    - build/**
     
 linter:
   rules:

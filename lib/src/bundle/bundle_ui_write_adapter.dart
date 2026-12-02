@@ -27,9 +27,9 @@ class BundleUiWriteAdapter implements UiPort {
     if (definitionJson['title'] != null) {
       manifestMetadata['name'] = definitionJson['title'];
     }
-    if (definitionJson['version'] != null) {
-      manifestMetadata['version'] = definitionJson['version'];
-    }
+    // `version` is not carried over: the definition's is the DSL version, the
+    // manifest's is the application's release number, and neither is filled
+    // from the other (spec §11.6.2). The caller supplies the release number.
     if (definitionJson['id'] != null) {
       manifestMetadata['id'] = definitionJson['id'];
     }

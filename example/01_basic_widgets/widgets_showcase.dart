@@ -400,7 +400,7 @@ Map<String, dynamic> _convertNavigationPatternsToMcp(
 Map<String, dynamic> _convertCompleteAppToMcp(Map<String, dynamic> analysis) {
   return MCPUIJsonGenerator.application(
     title: 'Analyzed Flutter App',
-    version: '1.0.0',
+    version: '1.4',
     routes: {
       '/': 'ui://pages/home',
       '/profile': 'ui://pages/profile',

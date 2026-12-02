@@ -57,13 +57,27 @@ void main() {
     test('maps title to name in manifestMetadata', () async {
       final result = await adapter.fromDefinition({
         'title': 'My App',
-        'version': '1.0.0',
+        'version': '1.4',
         'routes': {'/': 'ui://pages/home'},
       });
 
       expect(result.success, isTrue);
       expect(result.data!.manifestMetadata['name'], equals('My App'));
-      expect(result.data!.manifestMetadata['version'], equals('1.0.0'));
+    });
+
+    // Spec §11.6.2: the definition's DSL version is never the manifest's
+    // release number.
+    test('does not carry the DSL version into manifest version', () async {
+      for (final v in ['1.4', '1.0.0', '0.3.0']) {
+        final result = await adapter.fromDefinition({
+          'title': 'My App',
+          'version': v,
+          'routes': {'/': 'ui://pages/home'},
+        });
+        expect(result.success, isTrue);
+        expect(result.data!.manifestMetadata.containsKey('version'), isFalse,
+            reason: v);
+      }
     });
 
     // TC-V12-035, TC-V12-038, TC-V12-039: Full definition with all v1.2 metadata
@@ -222,7 +236,7 @@ void main() {
     });
 
     // TC-V12-042: Minimal definition — only required fields present
-    test('minimal definition produces name and version only', () async {
+    test('minimal definition produces name only', () async {
       final result = await adapter.fromDefinition({
         'title': 'Minimal',
         'version': '0.1.0',
@@ -232,9 +246,9 @@ void main() {
 
       expect(result.success, isTrue);
       final meta = result.data!.manifestMetadata;
-      // Only name and version should be in metadata
+      // Only name should be in metadata
       expect(meta['name'], equals('Minimal'));
-      expect(meta['version'], equals('0.1.0'));
+      expect(meta.containsKey('version'), isFalse);
       // No v1.2 optional fields
       expect(meta.containsKey('id'), isFalse);
       expect(meta.containsKey('description'), isFalse);
@@ -325,7 +339,8 @@ void main() {
       // Verify manifestMetadata contains all expected fields
       final meta = output.manifestMetadata;
       expect(meta['name'], equals('Generated App'));
-      expect(meta['version'], equals('1.0.0'));
+      // The DSL version is not the release number (spec §11.6.2).
+      expect(meta.containsKey('version'), isFalse);
       expect(meta['id'], equals('com.example.generated'));
       expect(meta['description'], equals('An app generated via MCPUIBuilder'));
       expect(meta['icon'], equals('bundle://assets/icon.png'));
@@ -374,7 +389,8 @@ void main() {
       final assembledManifest = BundleManifest(
         id: meta['id'] as String,
         name: meta['name'] as String,
-        version: meta['version'] as String,
+        // The release number is the caller's to supply.
+        version: '1.0.0',
         description: meta['description'] as String?,
       );
       expect(assembledManifest.id, equals('com.example.generated'));

@@ -1,7 +1,7 @@
 {
   "type": "application",
   "title": "Weather App",
-  "version": "1.0.0",
+  "version": "1.4",
   "theme": {
     "mode": "{{app.themeMode}}",
     "light": {

@@ -15,7 +15,7 @@ void main() {
       );
 
       expect(text['type'], equals('text'));
-      expect(text['content'], equals('Hello World'));
+      expect(text['text'], equals('Hello World'));
       expect(text['style'], isA<Map>());
       expect(text['style']['fontSize'], equals(20));
     });

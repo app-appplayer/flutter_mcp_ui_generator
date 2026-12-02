@@ -1,3 +1,37 @@
+## [0.7.0] - 2026-11-30
+
+### Breaking
+- `BundleUiWriteAdapter.fromDefinition` no longer puts the definition's
+  `version` into `manifestMetadata`: that field is the DSL version, the
+  manifest's is the application's release number (spec §11.6.2). The caller
+  supplies the release number when it builds the `BundleManifest`.
+- Widget builders regenerated from the 1.4 spec: `pageView` and `scrollView`
+  take `physics` (was `scrollPhysics`), and `kanban` takes `height`. Documents keep accepting the legacy
+  `scrollPhysics` spelling at runtime.
+- `MCPUIWidgetBuilders` writes a dotted property (`options_legend_position`)
+  into the object it names (`options: {legend: {position: …}}`), merged with
+  an `options` map passed whole. It emitted a flat `'options.legend.position'`
+  key no runtime reads.
+- List-item fields (`columns[].key`, `data.datasets[].data`, `markers[].id`, …)
+  are no longer builder parameters; they describe the items of the list
+  parameter and are listed in the builder's dartdoc. Several were `required`
+  (`dataTable` demanded `columns___key` and `columns___label`, `chart`
+  demanded `data_datasets___data`) and each was emitted under a key nothing
+  reads.
+- `chart` and `graph` builders take the value axis, join, marker and
+  reference settings of spec §10.2.1.
+- `MCPUIJsonGenerator.text` (and `i18nText`) put the string in `text`, the
+  canonical field (spec §2.5.1). They wrote the legacy alias `content`;
+  runtimes still accept it, so existing documents keep rendering.
+
+### Changed
+- `version` parameters of `MCPUIJsonGenerator.application`,
+  `ApplicationBuilder` and `PageBuilder.version` are documented as the DSL
+  version the definition targets (e.g. `MCPUIDSLVersion.current`).
+- `flutter_mcp_ui_core` floor raised to `^0.7.0`; `mcp_bundle` to `^0.4.14`.
+- README and examples pass the DSL version (`'1.4'`) as the application
+  `version` (they passed a release-number-shaped `'1.0.0'`).
+
 ## [0.6.4] - 2026-09-28
 
 ### Changed

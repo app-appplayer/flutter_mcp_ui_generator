@@ -54,7 +54,11 @@ class MCPUIJsonGenerator {
 
   // ===== Application & Page Builders =====
 
-  /// Create an application definition
+  /// Create an application definition.
+  ///
+  /// [version] is the DSL version the definition targets (spec §1.7), e.g.
+  /// `MCPUIDSLVersion.current` — not the application's release number, which
+  /// belongs in `ui://app/info` and the bundle manifest.
   static Map<String, dynamic> application({
     required String title,
     required String version,
@@ -279,6 +283,8 @@ class MCPUIJsonGenerator {
 
   // ===== Display Widgets =====
 
+  /// A `text` widget. The string goes in `text`, the canonical field
+  /// (spec §2.5.1); `content` is its legacy alias (§17.3).
   static Map<String, dynamic> text(
     String content, {
     Map<String, dynamic>? style,
@@ -289,7 +295,7 @@ class MCPUIJsonGenerator {
   }) {
     return {
       'type': 'text',
-      'content': content, // MCP UI DSL callback uses 'content'
+      'text': content,
       if (style != null) 'style': style,
       if (textAlign != null) 'textAlign': textAlign,
       if (maxLines != null) 'maxLines': maxLines,

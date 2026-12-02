@@ -30,7 +30,7 @@ void main() {
 void _createApplication() {
   final app = MCPUIBuilder.application(
     title: 'Multi-Page Demo App',
-    version: '1.0.0',
+    version: '1.4',
   )
       .initialRoute('/home')
       .addRoute('/home', 'ui://pages/home')

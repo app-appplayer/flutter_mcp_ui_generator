@@ -74,14 +74,14 @@ void main() {
       final w = MCPUIJsonGenerator.i18nText('greeting', args: {'name': 'User'});
 
       expect(w['type'], equals('text'));
-      expect((w['content'] as String), contains('i18n:greeting'));
+      expect((w['text'] as String), contains('i18n:greeting'));
     });
 
     test('Boundary: key only', () {
       final w = MCPUIJsonGenerator.i18nText('title');
 
       expect(w['type'], equals('text'));
-      expect(w['content'], equals('i18n:title'));
+      expect(w['text'], equals('i18n:title'));
     });
   });
 

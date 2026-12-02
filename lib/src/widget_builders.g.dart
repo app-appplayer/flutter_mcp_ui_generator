@@ -790,6 +790,8 @@ class MCPUIWidgetBuilders {
   }
 
   /// Data visualization widget with multiple chart types.
+  ///
+  /// Item fields: `data.datasets[].label`, `data.datasets[].data`, `data.datasets[].borderColor`, `data.datasets[].backgroundColor`, `data.datasets[].curve`, `data.datasets[].points`, `data.datasets[].pointRadius`.
   static Map<String, dynamic> chart({
     dynamic colors,
     dynamic primaryColor,
@@ -799,14 +801,18 @@ class MCPUIWidgetBuilders {
     dynamic labelColor,
     required String chartType,
     required dynamic data,
-    String? data_datasets___label,
-    required dynamic data_datasets___data,
-    String? data_datasets___borderColor,
-    String? data_datasets___backgroundColor,
     dynamic options,
     bool? options_responsive,
     num? options_animation_duration,
     String? options_legend_position,
+    num? options_yAxis_min,
+    num? options_yAxis_max,
+    num? options_yAxis_minSpan,
+    String? options_yAxis_unit,
+    String? options_curve,
+    String? options_points,
+    dynamic options_referenceLines,
+    dynamic options_referenceBands,
     num? width,
     num? height,
     dynamic backgroundColor,
@@ -815,7 +821,7 @@ class MCPUIWidgetBuilders {
     dynamic click,
     String? tooltip,
   }) {
-    return <String, dynamic>{
+    final out = <String, dynamic>{
       'type': 'chart',
       if (colors != null) 'colors': colors,
       if (primaryColor != null) 'primaryColor': primaryColor,
@@ -825,14 +831,7 @@ class MCPUIWidgetBuilders {
       if (labelColor != null) 'labelColor': labelColor,
       'chartType': chartType,
       'data': data,
-      if (data_datasets___label != null) 'data.datasets[].label': data_datasets___label,
-      'data.datasets[].data': data_datasets___data,
-      if (data_datasets___borderColor != null) 'data.datasets[].borderColor': data_datasets___borderColor,
-      if (data_datasets___backgroundColor != null) 'data.datasets[].backgroundColor': data_datasets___backgroundColor,
       if (options != null) 'options': options,
-      if (options_responsive != null) 'options.responsive': options_responsive,
-      if (options_animation_duration != null) 'options.animation.duration': options_animation_duration,
-      if (options_legend_position != null) 'options.legend.position': options_legend_position,
       if (width != null) 'width': width,
       if (height != null) 'height': height,
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
@@ -841,6 +840,18 @@ class MCPUIWidgetBuilders {
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
+    if (options_responsive != null) _put(out, const ['options', 'responsive'], options_responsive);
+    if (options_animation_duration != null) _put(out, const ['options', 'animation', 'duration'], options_animation_duration);
+    if (options_legend_position != null) _put(out, const ['options', 'legend', 'position'], options_legend_position);
+    if (options_yAxis_min != null) _put(out, const ['options', 'yAxis', 'min'], options_yAxis_min);
+    if (options_yAxis_max != null) _put(out, const ['options', 'yAxis', 'max'], options_yAxis_max);
+    if (options_yAxis_minSpan != null) _put(out, const ['options', 'yAxis', 'minSpan'], options_yAxis_minSpan);
+    if (options_yAxis_unit != null) _put(out, const ['options', 'yAxis', 'unit'], options_yAxis_unit);
+    if (options_curve != null) _put(out, const ['options', 'curve'], options_curve);
+    if (options_points != null) _put(out, const ['options', 'points'], options_points);
+    if (options_referenceLines != null) _put(out, const ['options', 'referenceLines'], options_referenceLines);
+    if (options_referenceBands != null) _put(out, const ['options', 'referenceBands'], options_referenceBands);
+    return out;
   }
 
   /// Boolean checkbox. Shared rows per §2.6.0; `value` is `boolean`.
@@ -1172,6 +1183,8 @@ class MCPUIWidgetBuilders {
   }
 
   /// Material-style sortable, selectable data table bound to a row array.
+  ///
+  /// Item fields: `columns[].key`, `columns[].label`, `columns[].width`, `columns[].sortable`, `columns[].align`.
   static Map<String, dynamic> dataTable({
     bool? editable,
     bool? filterable,
@@ -1179,11 +1192,6 @@ class MCPUIWidgetBuilders {
     bool? virtualScroll,
     num? rowHeight,
     required dynamic columns,
-    required String columns___key,
-    required String columns___label,
-    num? columns___width,
-    bool? columns___sortable,
-    String? columns___align,
     required dynamic rows,
     bool? selectable,
     String? sortColumn,
@@ -1202,11 +1210,6 @@ class MCPUIWidgetBuilders {
       if (virtualScroll != null) 'virtualScroll': virtualScroll,
       if (rowHeight != null) 'rowHeight': rowHeight,
       'columns': columns,
-      'columns[].key': columns___key,
-      'columns[].label': columns___label,
-      if (columns___width != null) 'columns[].width': columns___width,
-      if (columns___sortable != null) 'columns[].sortable': columns___sortable,
-      if (columns___align != null) 'columns[].align': columns___align,
       'rows': rows,
       if (selectable != null) 'selectable': selectable,
       if (sortColumn != null) 'sortColumn': sortColumn,
@@ -1945,6 +1948,12 @@ class MCPUIWidgetBuilders {
     dynamic fillColor,
     dynamic gridColor,
     num? strokeWidth,
+    dynamic yAxis,
+    String? curve,
+    String? points,
+    num? pointRadius,
+    dynamic referenceLines,
+    dynamic referenceBands,
     dynamic click,
     String? tooltip,
   }) {
@@ -1961,6 +1970,12 @@ class MCPUIWidgetBuilders {
       if (fillColor != null) 'fillColor': fillColor,
       if (gridColor != null) 'gridColor': gridColor,
       if (strokeWidth != null) 'strokeWidth': strokeWidth,
+      if (yAxis != null) 'yAxis': yAxis,
+      if (curve != null) 'curve': curve,
+      if (points != null) 'points': points,
+      if (pointRadius != null) 'pointRadius': pointRadius,
+      if (referenceLines != null) 'referenceLines': referenceLines,
+      if (referenceBands != null) 'referenceBands': referenceBands,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
@@ -2076,7 +2091,7 @@ class MCPUIWidgetBuilders {
     dynamic click,
     String? tooltip,
   }) {
-    return <String, dynamic>{
+    final out = <String, dynamic>{
       'type': 'heatmap',
       if (cellGap != null) 'cellGap': cellGap,
       if (colorScheme != null) 'colorScheme': colorScheme,
@@ -2089,13 +2104,14 @@ class MCPUIWidgetBuilders {
       if (rowLabels != null) 'rowLabels': rowLabels,
       if (cellSize != null) 'cellSize': cellSize,
       if (colorRange != null) 'colorRange': colorRange,
-      if (colorRange_low != null) 'colorRange.low': colorRange_low,
-      if (colorRange_high != null) 'colorRange.high': colorRange_high,
       if (showValues != null) 'showValues': showValues,
       if (onCellTap != null) 'onCellTap': onCellTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
+    if (colorRange_low != null) _put(out, const ['colorRange', 'low'], colorRange_low);
+    if (colorRange_high != null) _put(out, const ['colorRange', 'high'], colorRange_high);
+    return out;
   }
 
   /// Shared-element transition wrapper. Wrap a child widget on the
@@ -2391,6 +2407,7 @@ class MCPUIWidgetBuilders {
     String? itemKey,
     bool? draggable,
     dynamic columnWidth,
+    dynamic height,
     bool? optimistic,
     dynamic click,
     String? tooltip,
@@ -2402,6 +2419,7 @@ class MCPUIWidgetBuilders {
       if (itemKey != null) 'itemKey': itemKey,
       if (draggable != null) 'draggable': draggable,
       if (columnWidth != null) 'columnWidth': columnWidth,
+      if (height != null) 'height': height,
       if (optimistic != null) 'optimistic': optimistic,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
@@ -2739,6 +2757,8 @@ class MCPUIWidgetBuilders {
   }
 
   /// Geographic map with markers and overlays.
+  ///
+  /// Item fields: `markers[].id`, `markers[].latitude`, `markers[].longitude`, `markers[].label`, `markers[].icon`, `markers[].color`, `overlays[].type`, `overlays[].points`, `overlays[].fillColor`, `overlays[].strokeColor`, `overlays[].strokeWidth`.
   static Map<String, dynamic> map({
     dynamic markerColor,
     bool? showCoordinates,
@@ -2751,18 +2771,7 @@ class MCPUIWidgetBuilders {
     num? zoom,
     String? mapType,
     dynamic markers,
-    required String markers___id,
-    required num markers___latitude,
-    required num markers___longitude,
-    String? markers___label,
-    String? markers___icon,
-    String? markers___color,
     dynamic overlays,
-    required String overlays___type,
-    dynamic overlays___points,
-    String? overlays___fillColor,
-    String? overlays___strokeColor,
-    num? overlays___strokeWidth,
     dynamic onMarkerTap,
     dynamic onMapTap,
     dynamic backgroundColor,
@@ -2784,18 +2793,7 @@ class MCPUIWidgetBuilders {
       if (zoom != null) 'zoom': zoom,
       if (mapType != null) 'mapType': mapType,
       if (markers != null) 'markers': markers,
-      'markers[].id': markers___id,
-      'markers[].latitude': markers___latitude,
-      'markers[].longitude': markers___longitude,
-      if (markers___label != null) 'markers[].label': markers___label,
-      if (markers___icon != null) 'markers[].icon': markers___icon,
-      if (markers___color != null) 'markers[].color': markers___color,
       if (overlays != null) 'overlays': overlays,
-      'overlays[].type': overlays___type,
-      if (overlays___points != null) 'overlays[].points': overlays___points,
-      if (overlays___fillColor != null) 'overlays[].fillColor': overlays___fillColor,
-      if (overlays___strokeColor != null) 'overlays[].strokeColor': overlays___strokeColor,
-      if (overlays___strokeWidth != null) 'overlays[].strokeWidth': overlays___strokeWidth,
       if (onMarkerTap != null) 'onMarkerTap': onMarkerTap,
       if (onMapTap != null) 'onMapTap': onMapTap,
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
@@ -3248,7 +3246,7 @@ class MCPUIWidgetBuilders {
     required dynamic children,
     num? initialPage,
     bool? loop,
-    String? scrollPhysics,
+    String? physics,
     bool? allowImplicitScrolling,
     dynamic onPageChanged,
     dynamic onChange,
@@ -3266,7 +3264,7 @@ class MCPUIWidgetBuilders {
       'children': children,
       if (initialPage != null) 'initialPage': initialPage,
       if (loop != null) 'loop': loop,
-      if (scrollPhysics != null) 'scrollPhysics': scrollPhysics,
+      if (physics != null) 'physics': physics,
       if (allowImplicitScrolling != null) 'allowImplicitScrolling': allowImplicitScrolling,
       if (onPageChanged != null) 'onPageChanged': onPageChanged,
       if (onChange != null) 'onChange': onChange,
@@ -3907,7 +3905,7 @@ class MCPUIWidgetBuilders {
     bool? primary,
     String? direction,
     dynamic padding,
-    String? scrollPhysics,
+    String? physics,
     dynamic child,
     dynamic children,
     dynamic slivers,
@@ -3921,7 +3919,7 @@ class MCPUIWidgetBuilders {
       if (primary != null) 'primary': primary,
       if (direction != null) 'direction': direction,
       if (padding != null) 'padding': padding,
-      if (scrollPhysics != null) 'scrollPhysics': scrollPhysics,
+      if (physics != null) 'physics': physics,
       if (child != null) 'child': child,
       if (children != null) 'children': children,
       if (slivers != null) 'slivers': slivers,
@@ -4624,16 +4622,13 @@ class MCPUIWidgetBuilders {
   }
 
   /// Chronological timeline of events.
+  ///
+  /// Item fields: `items[].title`, `items[].subtitle`, `items[].icon`, `items[].time`, `items[].color`.
   static Map<String, dynamic> timeline({
     dynamic nodeSize,
     dynamic lineWidth,
     dynamic spacing,
     required dynamic items,
-    required String items___title,
-    String? items___subtitle,
-    String? items___icon,
-    String? items___time,
-    String? items___color,
     String? orientation,
     dynamic itemTemplate,
     dynamic lineColor,
@@ -4646,11 +4641,6 @@ class MCPUIWidgetBuilders {
       if (lineWidth != null) 'lineWidth': lineWidth,
       if (spacing != null) 'spacing': spacing,
       'items': items,
-      'items[].title': items___title,
-      if (items___subtitle != null) 'items[].subtitle': items___subtitle,
-      if (items___icon != null) 'items[].icon': items___icon,
-      if (items___time != null) 'items[].time': items___time,
-      if (items___color != null) 'items[].color': items___color,
       if (orientation != null) 'orientation': orientation,
       if (itemTemplate != null) 'itemTemplate': itemTemplate,
       if (lineColor != null) 'lineColor': lineColor,
@@ -5003,4 +4993,20 @@ class MCPUIWidgetBuilders {
     };
   }
 
+  /// Writes [value] at [path] inside [out], copying each object on the way so
+  /// a map the caller passed in is not changed. A value on the path that is
+  /// not an object (a binding string) is replaced: the nested property was
+  /// asked for explicitly.
+  static void _put(Map<String, dynamic> out, List<String> path, Object? value) {
+    var node = out;
+    for (var i = 0; i < path.length - 1; i++) {
+      final existing = node[path[i]];
+      final next = existing is Map
+          ? Map<String, dynamic>.from(existing)
+          : <String, dynamic>{};
+      node[path[i]] = next;
+      node = next;
+    }
+    node[path.last] = value;
+  }
 }

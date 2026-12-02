@@ -69,6 +69,8 @@ class ApplicationBuilder {
   final Map<String, dynamic> _definition;
   final Map<String, String> _routes = {};
 
+  /// [version] is the DSL version the definition targets (spec §1.7), e.g.
+  /// `MCPUIDSLVersion.current` — not the application's release number.
   ApplicationBuilder({
     required String title,
     required String version,
@@ -348,7 +350,7 @@ class PageBuilder {
     return this;
   }
 
-  /// Set DSL version - "1.0" or "1.1" (v1.1)
+  /// Set the DSL version the page targets (spec §1.7), e.g. `1.4`.
   PageBuilder version(String version) {
     _definition['version'] = version;
     return this;

@@ -8,7 +8,7 @@ void main() {
       final w = MCPUIJsonGenerator.text('Hello');
 
       expect(w['type'], equals('text'));
-      expect(w['content'], equals('Hello'));
+      expect(w['text'], equals('Hello'));
     });
 
     test('Normal: with style and optional params', () {
@@ -30,7 +30,7 @@ void main() {
       final w = MCPUIJsonGenerator.text('');
 
       expect(w['type'], equals('text'));
-      expect(w['content'], equals(''));
+      expect(w['text'], equals(''));
     });
   });
 
