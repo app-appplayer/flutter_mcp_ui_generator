@@ -1,3 +1,19 @@
+## [0.7.2] - 2026-12-02
+
+### Fixed
+- A builder parameter for a property of several types takes any of them.
+  It was typed by the first listed type, so `numberField(thousandSeparator:)`
+  took only `bool` and `button(size:)` / `card(elevation:)` / `icon(size:)`
+  only `String`, though the spec accepts a separator string and a number.
+- Every input-widget builder takes the §2.6.0 shared rows — `binding`,
+  `value`, `enabled`, `onChange`. The schema adds them to each input widget;
+  the builders left them out, so `numberField(value: …)` or
+  `slider(binding: …)` did not compile (`button`, `iconButton`, `form` and
+  `radio` keep their own fields, as in the schema).
+
+### Changed
+- `flutter_mcp_ui_core` floor raised to `^0.7.1`.
+
 ## [0.7.1] - 2026-12-02
 
 ### Changed

@@ -144,4 +144,35 @@ void main() {
       expect(m.keys.where((k) => k.contains('[]')), isEmpty);
     });
   });
+
+  group('input builders take the §2.6.0 shared rows', () {
+    test('binding, value, enabled and onChange are parameters', () {
+      final m = MCPUIWidgetBuilders.numberStepper(
+        binding: 'seats',
+        value: 2,
+        enabled: false,
+        onChange: {'type': 'state', 'action': 'set', 'binding': 'last'},
+        min: 1,
+      );
+      expect(m['binding'], 'seats');
+      expect(m['value'], 2);
+      expect(m['enabled'], false);
+      expect(m['onChange'], isA<Map>());
+    });
+  });
+
+  group('a property of several types takes any of them', () {
+    test('numberField.thousandSeparator is string | boolean', () {
+      expect(MCPUIWidgetBuilders.numberField(thousandSeparator: true)
+          ['thousandSeparator'], true);
+      expect(MCPUIWidgetBuilders.numberField(thousandSeparator: ' ')
+          ['thousandSeparator'], ' ');
+    });
+
+    test('button.size is string | number', () {
+      expect(MCPUIWidgetBuilders.button(label: 'Go', size: 'large')['size'],
+          'large');
+      expect(MCPUIWidgetBuilders.button(label: 'Go', size: 48)['size'], 48);
+    });
+  });
 }
