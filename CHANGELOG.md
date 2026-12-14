@@ -1,3 +1,13 @@
+## [0.7.3] - 2026-12-15
+
+### Added
+- Builders for `trend`, `linearGauge`, `xyPlot` and `spectrum`, and the new
+  plotting parameters of `chart`, `graph` and `gauge` (spec 1.4
+  §10.2.2–§10.2.7, §10.33–§10.36), generated from the widget registry.
+
+### Changed
+- Depends on `flutter_mcp_ui_core` ^0.7.3.
+
 ## [0.7.2] - 2026-12-02
 
 ### Fixed

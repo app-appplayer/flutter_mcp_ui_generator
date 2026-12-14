@@ -791,7 +791,7 @@ class MCPUIWidgetBuilders {
 
   /// Data visualization widget with multiple chart types.
   ///
-  /// Item fields: `data.datasets[].label`, `data.datasets[].data`, `data.datasets[].borderColor`, `data.datasets[].backgroundColor`, `data.datasets[].curve`, `data.datasets[].points`, `data.datasets[].pointRadius`.
+  /// Item fields: `data.datasets[].label`, `data.datasets[].data`, `data.datasets[].borderColor`, `data.datasets[].backgroundColor`, `data.datasets[].curve`, `data.datasets[].points`, `data.datasets[].pointRadius`, `data.datasets[].strokeWidth`.
   static Map<String, dynamic> chart({
     dynamic colors,
     dynamic primaryColor,
@@ -813,6 +813,15 @@ class MCPUIWidgetBuilders {
     String? options_points,
     dynamic options_referenceLines,
     dynamic options_referenceBands,
+    num? options_yAxis_step,
+    num? options_yAxis_ticks,
+    String? options_yAxis_scale,
+    dynamic options_yAxis_format,
+    dynamic options_xAxis,
+    dynamic options_padding,
+    dynamic options_frame,
+    dynamic options_axisLabel,
+    num? options_strokeWidth,
     num? width,
     num? height,
     dynamic backgroundColor,
@@ -851,6 +860,15 @@ class MCPUIWidgetBuilders {
     if (options_points != null) _put(out, const ['options', 'points'], options_points);
     if (options_referenceLines != null) _put(out, const ['options', 'referenceLines'], options_referenceLines);
     if (options_referenceBands != null) _put(out, const ['options', 'referenceBands'], options_referenceBands);
+    if (options_yAxis_step != null) _put(out, const ['options', 'yAxis', 'step'], options_yAxis_step);
+    if (options_yAxis_ticks != null) _put(out, const ['options', 'yAxis', 'ticks'], options_yAxis_ticks);
+    if (options_yAxis_scale != null) _put(out, const ['options', 'yAxis', 'scale'], options_yAxis_scale);
+    if (options_yAxis_format != null) _put(out, const ['options', 'yAxis', 'format'], options_yAxis_format);
+    if (options_xAxis != null) _put(out, const ['options', 'xAxis'], options_xAxis);
+    if (options_padding != null) _put(out, const ['options', 'padding'], options_padding);
+    if (options_frame != null) _put(out, const ['options', 'frame'], options_frame);
+    if (options_axisLabel != null) _put(out, const ['options', 'axisLabel'], options_axisLabel);
+    if (options_strokeWidth != null) _put(out, const ['options', 'strokeWidth'], options_strokeWidth);
     return out;
   }
 
@@ -1947,6 +1965,17 @@ class MCPUIWidgetBuilders {
     String? labelFormat,
     num? startAngle,
     num? sweepAngle,
+    dynamic measure,
+    String? unit,
+    num? decimals,
+    dynamic normal,
+    dynamic limits,
+    num? deadband,
+    num? setpoint,
+    dynamic ticks,
+    String? quality,
+    dynamic timestamp,
+    num? staleAfter,
     dynamic click,
     String? tooltip,
   }) {
@@ -1964,6 +1993,17 @@ class MCPUIWidgetBuilders {
       if (labelFormat != null) 'labelFormat': labelFormat,
       if (startAngle != null) 'startAngle': startAngle,
       if (sweepAngle != null) 'sweepAngle': sweepAngle,
+      if (measure != null) 'measure': measure,
+      if (unit != null) 'unit': unit,
+      if (decimals != null) 'decimals': decimals,
+      if (normal != null) 'normal': normal,
+      if (limits != null) 'limits': limits,
+      if (deadband != null) 'deadband': deadband,
+      if (setpoint != null) 'setpoint': setpoint,
+      if (ticks != null) 'ticks': ticks,
+      if (quality != null) 'quality': quality,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (staleAfter != null) 'staleAfter': staleAfter,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
@@ -2002,7 +2042,7 @@ class MCPUIWidgetBuilders {
     dynamic labelColor,
     required dynamic data,
     String? chartType,
-    num? width,
+    dynamic width,
     num? height,
     bool? showGrid,
     bool? showLabels,
@@ -2016,6 +2056,10 @@ class MCPUIWidgetBuilders {
     num? pointRadius,
     dynamic referenceLines,
     dynamic referenceBands,
+    dynamic measure,
+    dynamic padding,
+    dynamic axisLabel,
+    dynamic xAxis,
     dynamic click,
     String? tooltip,
   }) {
@@ -2038,6 +2082,10 @@ class MCPUIWidgetBuilders {
       if (pointRadius != null) 'pointRadius': pointRadius,
       if (referenceLines != null) 'referenceLines': referenceLines,
       if (referenceBands != null) 'referenceBands': referenceBands,
+      if (measure != null) 'measure': measure,
+      if (padding != null) 'padding': padding,
+      if (axisLabel != null) 'axisLabel': axisLabel,
+      if (xAxis != null) 'xAxis': xAxis,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
@@ -2644,6 +2692,60 @@ class MCPUIWidgetBuilders {
       if (distribution != null) 'distribution': distribution,
       if (spacing != null) 'spacing': spacing,
       'children': children,
+      if (click != null) 'click': click,
+      if (tooltip != null) 'tooltip': tooltip,
+    };
+  }
+
+  /// A straight scale with a pointer: the analog indicator of a high-performance
+  /// HMI (ISA-101). Normal readings are neutral; colour appears only at a limit
+  /// (§10.34, §10.2.3–§10.2.5).
+  static Map<String, dynamic> linearGauge({
+    required num value,
+    num? min,
+    num? max,
+    dynamic measure,
+    String? unit,
+    num? decimals,
+    dynamic normal,
+    dynamic limits,
+    num? deadband,
+    num? setpoint,
+    String? orientation,
+    String? label,
+    bool? showValue,
+    bool? showScale,
+    num? thickness,
+    num? width,
+    num? height,
+    String? quality,
+    dynamic timestamp,
+    num? staleAfter,
+    dynamic click,
+    String? tooltip,
+  }) {
+    return <String, dynamic>{
+      'type': 'linearGauge',
+      'value': value,
+      if (min != null) 'min': min,
+      if (max != null) 'max': max,
+      if (measure != null) 'measure': measure,
+      if (unit != null) 'unit': unit,
+      if (decimals != null) 'decimals': decimals,
+      if (normal != null) 'normal': normal,
+      if (limits != null) 'limits': limits,
+      if (deadband != null) 'deadband': deadband,
+      if (setpoint != null) 'setpoint': setpoint,
+      if (orientation != null) 'orientation': orientation,
+      if (label != null) 'label': label,
+      if (showValue != null) 'showValue': showValue,
+      if (showScale != null) 'showScale': showScale,
+      if (thickness != null) 'thickness': thickness,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (quality != null) 'quality': quality,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (staleAfter != null) 'staleAfter': staleAfter,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
@@ -4330,6 +4432,65 @@ class MCPUIWidgetBuilders {
     };
   }
 
+  /// Frequency content of a sampled signal: magnitude against frequency, with an
+  /// optional waterfall of recent spectra (§10.36). The runtime windows the block,
+  /// zero-pads it to a power of two and computes the magnitude spectrum, or draws
+  /// bins computed elsewhere.
+  static Map<String, dynamic> spectrum({
+    dynamic samples,
+    num? sampleRate,
+    dynamic bins,
+    num? binWidth,
+    String? window,
+    String? magnitude,
+    num? reference,
+    num? averaging,
+    dynamic xAxis,
+    dynamic yAxis,
+    num? peaks,
+    String? view,
+    num? waterfallRows,
+    dynamic colorRange,
+    dynamic padding,
+    dynamic axisLabel,
+    bool? showGrid,
+    dynamic gridColor,
+    dynamic labelColor,
+    num? width,
+    num? height,
+    String? summaryTo,
+    dynamic click,
+    String? tooltip,
+  }) {
+    return <String, dynamic>{
+      'type': 'spectrum',
+      if (samples != null) 'samples': samples,
+      if (sampleRate != null) 'sampleRate': sampleRate,
+      if (bins != null) 'bins': bins,
+      if (binWidth != null) 'binWidth': binWidth,
+      if (window != null) 'window': window,
+      if (magnitude != null) 'magnitude': magnitude,
+      if (reference != null) 'reference': reference,
+      if (averaging != null) 'averaging': averaging,
+      if (xAxis != null) 'xAxis': xAxis,
+      if (yAxis != null) 'yAxis': yAxis,
+      if (peaks != null) 'peaks': peaks,
+      if (view != null) 'view': view,
+      if (waterfallRows != null) 'waterfallRows': waterfallRows,
+      if (colorRange != null) 'colorRange': colorRange,
+      if (padding != null) 'padding': padding,
+      if (axisLabel != null) 'axisLabel': axisLabel,
+      if (showGrid != null) 'showGrid': showGrid,
+      if (gridColor != null) 'gridColor': gridColor,
+      if (labelColor != null) 'labelColor': labelColor,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (summaryTo != null) 'summaryTo': summaryTo,
+      if (click != null) 'click': click,
+      if (tooltip != null) 'tooltip': tooltip,
+    };
+  }
+
   /// Panes separated by draggable gutters.
   /// 
   /// Distinct from `resizable`, which resizes one box against the layout around
@@ -4965,6 +5126,78 @@ class MCPUIWidgetBuilders {
     };
   }
 
+  /// Live and recent values of measured quantities against time — the trend view
+  /// of an instrument, data logger or HMI. Where `graph` draws a list it is
+  /// given, `trend` keeps its own time-ordered buffer: a document binds the
+  /// current value and the runtime collects the history (§10.33). Layout, axes,
+  /// measures, alarm levels, quality, reduction and summary follow §10.2.2–§10.2.7.
+  static Map<String, dynamic> trend({
+    required dynamic series,
+    num? window,
+    num? capacity,
+    num? interval,
+    String? mode,
+    dynamic yAxis,
+    dynamic yAxisRight,
+    dynamic xAxis,
+    dynamic padding,
+    dynamic axisLabel,
+    bool? showGrid,
+    dynamic gridColor,
+    dynamic labelColor,
+    num? width,
+    num? height,
+    dynamic referenceLines,
+    dynamic referenceBands,
+    dynamic markers,
+    num? gapAfter,
+    num? staleAfter,
+    String? reduction,
+    dynamic legend,
+    String? cursor,
+    bool? zoom,
+    dynamic trigger,
+    num? persistence,
+    bool? paused,
+    String? summaryTo,
+    dynamic click,
+    String? tooltip,
+  }) {
+    return <String, dynamic>{
+      'type': 'trend',
+      'series': series,
+      if (window != null) 'window': window,
+      if (capacity != null) 'capacity': capacity,
+      if (interval != null) 'interval': interval,
+      if (mode != null) 'mode': mode,
+      if (yAxis != null) 'yAxis': yAxis,
+      if (yAxisRight != null) 'yAxisRight': yAxisRight,
+      if (xAxis != null) 'xAxis': xAxis,
+      if (padding != null) 'padding': padding,
+      if (axisLabel != null) 'axisLabel': axisLabel,
+      if (showGrid != null) 'showGrid': showGrid,
+      if (gridColor != null) 'gridColor': gridColor,
+      if (labelColor != null) 'labelColor': labelColor,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (referenceLines != null) 'referenceLines': referenceLines,
+      if (referenceBands != null) 'referenceBands': referenceBands,
+      if (markers != null) 'markers': markers,
+      if (gapAfter != null) 'gapAfter': gapAfter,
+      if (staleAfter != null) 'staleAfter': staleAfter,
+      if (reduction != null) 'reduction': reduction,
+      if (legend != null) 'legend': legend,
+      if (cursor != null) 'cursor': cursor,
+      if (zoom != null) 'zoom': zoom,
+      if (trigger != null) 'trigger': trigger,
+      if (persistence != null) 'persistence': persistence,
+      if (paused != null) 'paused': paused,
+      if (summaryTo != null) 'summaryTo': summaryTo,
+      if (click != null) 'click': click,
+      if (tooltip != null) 'tooltip': tooltip,
+    };
+  }
+
   /// Instantiates a named template (see §9.6).
   static Map<String, dynamic> use({
     required String template,
@@ -5168,6 +5401,54 @@ class MCPUIWidgetBuilders {
       'children': children,
       if (crossAxisAlignment != null) 'crossAxisAlignment': crossAxisAlignment,
       if (textDirection != null) 'textDirection': textDirection,
+      if (click != null) 'click': click,
+      if (tooltip != null) 'tooltip': tooltip,
+    };
+  }
+
+  /// One quantity against another — a characteristic curve, a calibration curve,
+  /// a Lissajous figure. Both axes are numeric and either may be logarithmic
+  /// (§10.35, §10.2.2).
+  static Map<String, dynamic> xyPlot({
+    required dynamic series,
+    dynamic xAxis,
+    dynamic yAxis,
+    dynamic padding,
+    dynamic axisLabel,
+    bool? showGrid,
+    dynamic gridColor,
+    dynamic labelColor,
+    dynamic referenceLines,
+    dynamic referenceBands,
+    dynamic markers,
+    dynamic legend,
+    String? cursor,
+    bool? zoom,
+    num? width,
+    num? height,
+    String? summaryTo,
+    dynamic click,
+    String? tooltip,
+  }) {
+    return <String, dynamic>{
+      'type': 'xyPlot',
+      'series': series,
+      if (xAxis != null) 'xAxis': xAxis,
+      if (yAxis != null) 'yAxis': yAxis,
+      if (padding != null) 'padding': padding,
+      if (axisLabel != null) 'axisLabel': axisLabel,
+      if (showGrid != null) 'showGrid': showGrid,
+      if (gridColor != null) 'gridColor': gridColor,
+      if (labelColor != null) 'labelColor': labelColor,
+      if (referenceLines != null) 'referenceLines': referenceLines,
+      if (referenceBands != null) 'referenceBands': referenceBands,
+      if (markers != null) 'markers': markers,
+      if (legend != null) 'legend': legend,
+      if (cursor != null) 'cursor': cursor,
+      if (zoom != null) 'zoom': zoom,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (summaryTo != null) 'summaryTo': summaryTo,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
     };
