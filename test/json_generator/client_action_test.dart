@@ -8,7 +8,10 @@ void main() {
       final a = MCPUIJsonGenerator.clientSelectFile(
         title: 'Select',
         filters: [
-          {'name': 'Images', 'extensions': ['png', 'jpg']},
+          {
+            'name': 'Images',
+            'extensions': ['png', 'jpg']
+          },
         ],
         defaultPath: '/home',
         multiple: false,
@@ -63,6 +66,21 @@ void main() {
 
       expect(a['type'], equals('client.readFile'));
       expect(a['path'], equals('/tmp/data.txt'));
+      expect(a.containsKey('offset'), isFalse);
+      expect(a.containsKey('length'), isFalse);
+    });
+
+    test('Normal: base64 byte range (§4.12.2)', () {
+      final a = MCPUIJsonGenerator.clientReadFile(
+        path: '/data/image.bin',
+        encoding: 'base64',
+        offset: 1024,
+        length: 4096,
+      );
+
+      expect(a['encoding'], equals('base64'));
+      expect(a['offset'], equals(1024));
+      expect(a['length'], equals(4096));
     });
   });
 
@@ -103,7 +121,10 @@ void main() {
         content: 'file data',
         defaultName: 'output.txt',
         filters: [
-          {'name': 'Text', 'extensions': ['txt']},
+          {
+            'name': 'Text',
+            'extensions': ['txt']
+          },
         ],
         onSuccess: MCPUIJsonGenerator.stateAction(
           action: 'set',
@@ -188,6 +209,16 @@ void main() {
 
       expect(a['type'], equals('client.httpRequest'));
       expect(a['method'], equals('GET'));
+      expect(a.containsKey('responseType'), isFalse);
+    });
+
+    test('Normal: responseType (§4.12.5)', () {
+      final a = MCPUIJsonGenerator.clientHttpRequest(
+        url: 'https://api.example.com/file',
+        responseType: 'base64',
+      );
+
+      expect(a['responseType'], equals('base64'));
     });
   });
 

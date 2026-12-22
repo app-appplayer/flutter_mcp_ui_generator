@@ -1,3 +1,13 @@
+## [0.7.4] - 2026-12-22
+
+### Added
+- `clientReadFile` takes `offset` and `length` (byte range, text or
+  `base64`); `clientHttpRequest` takes `responseType` (spec 1.4 §4.12.2,
+  §4.12.5).
+
+### Changed
+- Depends on `flutter_mcp_ui_core` ^0.7.7 and `mcp_bundle` ^0.4.17.
+
 ## [0.7.3] - 2026-12-15
 
 ### Added

@@ -7,7 +7,7 @@ import 'package:flutter_mcp_ui_core/flutter_mcp_ui_core.dart' as core;
 /// Compatible with flutter_mcp_ui_runtime
 class MCPUIJsonGenerator {
   // ===== MCP UI DSL v1.0 Dimension Helpers =====
-  
+
   /// Create a dimension value in MCP UI DSL v1.0 format
   /// Format: {"value": 100, "unit": "px"}
   static Map<String, dynamic> dimension(double value, [String unit = 'px']) {
@@ -16,11 +16,12 @@ class MCPUIJsonGenerator {
       'unit': unit,
     };
   }
-  
+
   /// Helper to convert direct number to dimension format if needed
   /// Returns either the direct number or the MCP UI DSL v1.0 format
   /// Set useMCPFormat to true to always use MCP UI DSL v1.0 format
-  static dynamic toDimension(double? value, {bool useMCPFormat = false, String unit = 'px'}) {
+  static dynamic toDimension(double? value,
+      {bool useMCPFormat = false, String unit = 'px'}) {
     if (value == null) return null;
     return useMCPFormat ? dimension(value, unit) : value;
   }
@@ -132,8 +133,10 @@ class MCPUIJsonGenerator {
       'direction': direction,
       'distribution': distribution,
       'alignment': alignment,
-      if (spacing != null) 'spacing': spacing
-      else if (gap != null) 'spacing': gap,
+      if (spacing != null)
+        'spacing': spacing
+      else if (gap != null)
+        'spacing': gap,
       'wrap': wrap,
     };
   }
@@ -500,7 +503,8 @@ class MCPUIJsonGenerator {
   ///
   /// Deprecated in favor of [textInput]. Form-aware behavior is folded into
   /// `textInput` via [binding] and [validation].
-  @Deprecated('Use textInput(); textFormField is a legacy alias per spec §17.3.1.')
+  @Deprecated(
+      'Use textInput(); textFormField is a legacy alias per spec §17.3.1.')
   static Map<String, dynamic> textFormField({
     String? label,
     String? binding,
@@ -1756,9 +1760,12 @@ class MCPUIJsonGenerator {
     Map<String, dynamic>? labelMedium,
     Map<String, dynamic>? labelSmall,
   }) {
-    Map<String, dynamic> ts(
-            num size, String w, num lh, num spacing) =>
-        {'fontSize': size, 'fontWeight': w, 'lineHeight': lh, 'letterSpacing': spacing};
+    Map<String, dynamic> ts(num size, String w, num lh, num spacing) => {
+          'fontSize': size,
+          'fontWeight': w,
+          'lineHeight': lh,
+          'letterSpacing': spacing
+        };
     return {
       'displayLarge': displayLarge ?? ts(57, 'regular', 64, -0.25),
       'displayMedium': displayMedium ?? ts(45, 'regular', 52, 0),
@@ -1845,9 +1852,8 @@ class MCPUIJsonGenerator {
     num level5Shadow = 12,
     String? tint,
   }) {
-    Map<String, dynamic> level(num shadow) => tint == null
-        ? {'shadow': shadow}
-        : {'shadow': shadow, 'tint': tint};
+    Map<String, dynamic> level(num shadow) =>
+        tint == null ? {'shadow': shadow} : {'shadow': shadow, 'tint': tint};
     return {
       'level0': level(level0Shadow),
       'level1': level(level1Shadow),
@@ -2003,8 +2009,7 @@ class MCPUIJsonGenerator {
 
   /// Get theme shape binding
   /// (`none/extraSmall/small/medium/large/extraLarge/full`).
-  static String themeShapeValue(String family) =>
-      themeBinding('shape.$family');
+  static String themeShapeValue(String family) => themeBinding('shape.$family');
 
   /// Get theme elevation binding (`level0/level1/level2/level3/level4/level5`).
   static String themeElevationValue(String level) =>
@@ -2328,7 +2333,8 @@ class MCPUIJsonGenerator {
   /// in favour of `ApplicationDefinition`, which is typed rather than a bag of
   /// maps. Callers should move over — this stays so moving is their decision
   /// and not a breaking change made for them.
-  @Deprecated('Use ApplicationDefinition; this returns the untyped legacy shape')
+  @Deprecated(
+      'Use ApplicationDefinition; this returns the untyped legacy shape')
   // ignore: deprecated_member_use
   static core.ApplicationConfig applicationConfig({
     required String title,
@@ -2418,7 +2424,7 @@ class MCPUIJsonGenerator {
   }
 
   // ===== Convenience Aliases (for backward compatibility) =====
-  
+
   /// Alias for linear with vertical direction
   static Map<String, dynamic> column({
     required List<Map<String, dynamic>> children,
@@ -2514,9 +2520,15 @@ class MCPUIJsonGenerator {
   }
 
   /// Generate client.readFile action (v1.1)
+  ///
+  /// [offset] and [length] select a byte range, for text and `base64` reads
+  /// alike; left out, the read starts at byte 0 and runs to the end of the
+  /// file.
   static Map<String, dynamic> clientReadFile({
     required String path,
     String encoding = 'utf-8',
+    int? offset,
+    int? length,
     Map<String, dynamic>? onSuccess,
     Map<String, dynamic>? onError,
   }) {
@@ -2524,6 +2536,8 @@ class MCPUIJsonGenerator {
       'type': 'client.readFile',
       'path': path,
       'encoding': encoding,
+      if (offset != null) 'offset': offset,
+      if (length != null) 'length': length,
       if (onSuccess != null) 'onSuccess': onSuccess,
       if (onError != null) 'onError': onError,
     };
@@ -2584,11 +2598,15 @@ class MCPUIJsonGenerator {
   }
 
   /// Generate client.httpRequest action (v1.1)
+  ///
+  /// [responseType] (`json`, `text` or `base64`) sets the form of
+  /// `event.data`; left out, the response content type decides.
   static Map<String, dynamic> clientHttpRequest({
     required String url,
     String method = 'GET',
     Map<String, String>? headers,
     dynamic body,
+    String? responseType,
     Map<String, dynamic>? onSuccess,
     Map<String, dynamic>? onError,
   }) {
@@ -2598,6 +2616,7 @@ class MCPUIJsonGenerator {
       'method': method,
       if (headers != null) 'headers': headers,
       if (body != null) 'body': body,
+      if (responseType != null) 'responseType': responseType,
       if (onSuccess != null) 'onSuccess': onSuccess,
       if (onError != null) 'onError': onError,
     };
@@ -2823,12 +2842,10 @@ class MCPUIJsonGenerator {
   static String clientLocale() => '{{client.locale}}';
 
   /// Client theme property binding (v1.1)
-  static String clientTheme(String property) =>
-      '{{client.theme.$property}}';
+  static String clientTheme(String property) => '{{client.theme.$property}}';
 
   /// Permission state binding (v1.1)
-  static String permissionBinding(String path) =>
-      '{{permissions.$path}}';
+  static String permissionBinding(String path) => '{{permissions.$path}}';
 
   /// Channel data binding (v1.1)
   static String channelBinding(String name, String property) =>

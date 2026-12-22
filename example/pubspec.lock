@@ -79,19 +79,20 @@ packages:
     source: hosted
     version: "5.0.0"
   flutter_mcp_ui_core:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../../flutter_mcp_ui_core"
-      relative: true
-    source: path
-    version: "0.7.3"
+      name: flutter_mcp_ui_core
+      sha256: "6b1b0994d0d674396401e7f90599b05f356ffd8693967be0e2f3c48d570e6df5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.7"
   flutter_mcp_ui_generator:
     dependency: "direct main"
     description:
       path: ".."
       relative: true
     source: path
-    version: "0.7.3"
+    version: "0.7.4"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -197,10 +198,10 @@ packages:
     dependency: transitive
     description:
       name: mcp_bundle
-      sha256: c310e150e3d350ad18c66dc729242ea3ea97cb62e55f7ff28465200851ed6a77
+      sha256: fddd4cfbd9ebfb17120daf5d2589ec1794f48a473b92199df52b6277002be8b7
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.16"
+    version: "0.4.17"
   meta:
     dependency: transitive
     description:
