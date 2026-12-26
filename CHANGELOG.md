@@ -1,3 +1,52 @@
+## [0.8.0] - 2026-12-23
+
+MCP UI DSL 1.5. The README lists what changed from 1.4 for an author.
+
+### Added
+- `positioned` and `animatedPositioned` builders take `start` and `end`,
+  the sides that follow the text direction (spec 12 §12.8.2).
+- Builders for the application and page settings that had none.
+  `ApplicationBuilder`: `lifecycle`, `templates`, `permissions`, `channels`,
+  `sync` (15 §15.2.3), `responsive` (14 §14.1.3) and `breakpoints`
+  (14 §14.1.2). `PageBuilder`: `lifecycle`, `themeOverride`, `responsive`,
+  `validation`, `on`, `onOrientationChange` and `lockOrientation`.
+- `segmentedControl` builders take `labelStyle` (02 §2.6.19).
+- Declared resources (spec 03 §3.5.6): `PageBuilder.resources` and
+  `ApplicationBuilder.resources` take the declarations by name,
+  `MCPUIJsonGenerator.declaredResource(uri:, subscribe:, onUpdate:,
+  onError:)` writes one, and `MCPUIJsonGenerator.refreshResource(name)`
+  writes the action that reads one again (04 §4.5).
+- `MCPUIJsonGenerator.withCancellation(action, {id, onCancel})` — marks a
+  group of actions, a client action or a resource read as one a `cancel` may
+  end
+  (spec 04 §4.15).
+- Builders take `on`, `delegate`, `offlineBehavior`, `offlineTooltip` and
+  `offlineFallback`; `offlineWrapper` has a builder.
+- `MCPUIJsonGenerator.withRequestTiming(category, timing)` — marks a declared
+  permission category with when it is asked for (spec 08 §8.4.2).
+- `MCPUIJsonGenerator.withConfirmation(action, {message})` — marks a client
+  action to be confirmed by the host before it is performed (spec 04 §4.12):
+  `confirmMessage` with a sentence, `requireConfirmation` without one.
+- `networkPermissions(websocket:)` and `systemPermissions(clipboard:,
+  notification:, microphone:)` — the categories a declaration may hold.
+- README: what 1.5 means for an author — `onError` on client actions
+  (`UNSUPPORTED` where the host supplies no operation), confirmation as the
+  host's window (`CANCELED` when declined), and no label invented by the
+  runtime.
+
+### Fixed
+- `clientClipboardAction` writes `params.action` and `params.content`, and
+  `clientSaveFile` writes `fileName` (spec §4.12.3, §4.12.7). They wrote
+  `operation`, `value` and `defaultName`, which no runtime read.
+- `clientStorageGetAction(binding:)` writes `bindResult`; it wrote a field no
+  runtime read.
+
+### Changed
+- `clientClipboardAction`, `clientWriteFile` and `clientSaveFile` take any
+  JSON value as the content; an object or an array is written as JSON (spec
+  §4.12.3).
+- Depends on `flutter_mcp_ui_core` ^0.8.0.
+
 ## [0.7.4] - 2026-12-22
 
 ### Added

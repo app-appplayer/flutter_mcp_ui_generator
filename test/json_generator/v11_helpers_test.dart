@@ -257,6 +257,29 @@ void main() {
       expect(perms['permissions']['network'], isNotNull);
     });
 
+    test('every category of the network and system groups is declared', () {
+      expect(
+          MCPUIJsonGenerator.networkPermissions(websocket: {
+            'domains': ['a.com'],
+          }),
+          {
+            'websocket': {
+              'domains': ['a.com'],
+            },
+          });
+      expect(
+          MCPUIJsonGenerator.systemPermissions(
+            clipboard: true,
+            notification: {'requestTiming': 'upfront'},
+            microphone: {'requireConfirmation': false},
+          ),
+          {
+            'clipboard': true,
+            'notification': {'requestTiming': 'upfront'},
+            'microphone': {'requireConfirmation': false},
+          });
+    });
+
     test('Normal: systemPermissions', () {
       final perms = MCPUIJsonGenerator.systemPermissions(
         info: ['platform', 'memory'],
@@ -324,7 +347,7 @@ void main() {
       );
 
       expect(action['type'], equals('channel'));
-      expect(action['action'], equals('channel.start'));
+      expect(action['action'], equals('start'));
     });
   });
 

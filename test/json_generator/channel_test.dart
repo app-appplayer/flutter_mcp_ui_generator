@@ -130,7 +130,7 @@ void main() {
       );
 
       expect(a['type'], equals('channel'));
-      expect(a['action'], equals('channel.start'));
+      expect(a['action'], equals('start'));
       expect(a['channel'], equals('systemMonitor'));
     });
 
@@ -141,7 +141,20 @@ void main() {
       );
 
       expect(a['type'], equals('channel'));
-      expect(a['action'], equals('channel.stop'));
+      expect(a['action'], equals('stop'));
+    });
+
+    test('Normal: send takes any payload', () {
+      expect(
+        MCPUIJsonGenerator.channelAction(
+            channel: 'c', action: 'channel.send', payload: ['a', 1]),
+        {
+          'type': 'channel',
+          'action': 'send',
+          'channel': 'c',
+          'data': ['a', 1],
+        },
+      );
     });
 
     test('Normal: toggle action', () {
@@ -151,7 +164,7 @@ void main() {
       );
 
       expect(a['type'], equals('channel'));
-      expect(a['action'], equals('channel.toggle'));
+      expect(a['action'], equals('toggle'));
     });
   });
 }

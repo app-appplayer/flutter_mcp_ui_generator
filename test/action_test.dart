@@ -2,8 +2,40 @@ import 'package:test/test.dart';
 import 'package:flutter_mcp_ui_generator/flutter_mcp_ui_generator.dart';
 
 void main() {
+  test('withRequestTiming marks a declared category', () {
+    final read = MCPUIJsonGenerator.withRequestTiming({
+      'paths': ['./data'],
+    }, 'upfront');
+
+    expect(read, {
+      'paths': ['./data'],
+      'requestTiming': 'upfront',
+    });
+  });
+
   // TC-109, TC-111, TC-112, TC-113: Static method references for actions
   group('Actions', () {
+    test('withConfirmation carries the sentence to put to the person', () {
+      final action = MCPUIJsonGenerator.withConfirmation(
+        MCPUIJsonGenerator.clientWriteFile(path: '/a.txt', content: 'x'),
+        message: 'Save it?',
+      );
+
+      expect(action['type'], equals('client.writeFile'));
+      expect(action['confirmMessage'], equals('Save it?'));
+      expect(action.containsKey('requireConfirmation'), isFalse);
+    });
+
+    test('withConfirmation with no sentence asks in the host\'s words', () {
+      final action = MCPUIJsonGenerator.withConfirmation(
+        MCPUIJsonGenerator.clientReadFile(path: '/a.txt'),
+      );
+
+      expect(action['type'], equals('client.readFile'));
+      expect(action['requireConfirmation'], isTrue);
+      expect(action.containsKey('confirmMessage'), isFalse);
+    });
+
     // TC-109: toolAction (static method reference)
     test('toolAction', () {
       final action = MCPUIJsonGenerator.toolAction(

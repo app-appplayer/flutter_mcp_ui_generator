@@ -135,7 +135,7 @@ void main() {
 
       expect(a['type'], equals('client.saveFile'));
       expect(a['content'], equals('file data'));
-      expect(a['defaultName'], equals('output.txt'));
+      expect(a['fileName'], equals('output.txt'));
     });
 
     test('Boundary: minimal params', () {

@@ -23,7 +23,7 @@ void main() {
 
     test('cancelAction', () {
       final a = MCPUIJsonGenerator.cancelAction(actionId: 'tx-42');
-      expect(a, equals({'type': 'cancel', 'actionId': 'tx-42'}));
+      expect(a, equals({'type': 'cancel', 'target': 'tx-42'}));
     });
 
     test('notificationAction with optional fields', () {
@@ -77,15 +77,17 @@ void main() {
     test('clientClipboardAction', () {
       expect(
         MCPUIJsonGenerator.clientClipboardAction(operation: 'read'),
-        equals({'type': 'client.clipboard', 'operation': 'read'}),
+        equals({
+          'type': 'client.clipboard',
+          'params': {'action': 'read'},
+        }),
       );
       expect(
         MCPUIJsonGenerator.clientClipboardAction(
             operation: 'write', value: 'hello'),
         equals({
           'type': 'client.clipboard',
-          'operation': 'write',
-          'value': 'hello',
+          'params': {'action': 'write', 'content': 'hello'},
         }),
       );
     });
@@ -103,7 +105,7 @@ void main() {
     test('clientStorageGet/Set/Remove', () {
       expect(
         MCPUIJsonGenerator.clientStorageGetAction(key: 'k', binding: 'k'),
-        equals({'type': 'client.storage.get', 'key': 'k', 'binding': 'k'}),
+        equals({'type': 'client.storage.get', 'key': 'k', 'bindResult': 'k'}),
       );
       expect(
         MCPUIJsonGenerator.clientStorageSetAction(key: 'k', value: 1),

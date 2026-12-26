@@ -301,6 +301,78 @@ class ApplicationBuilder {
     return this;
   }
 
+  /// Declare the MCP resources read for as long as the application runs
+  /// (v1.5, 03 §3.5.6), by name; each is a
+  /// [MCPUIJsonGenerator.declaredResource]. Every page reads them.
+  ApplicationBuilder resources(Map<String, Map<String, dynamic>> declared) {
+    _definition['resources'] = declared;
+    return this;
+  }
+
+  /// Set the application-lifetime hooks (01 §1.5): `onInit`, `onReady`,
+  /// `onMount`, `onPause`, `onResume`, `onUnmount`, `onDestroy`, each an
+  /// action or a list of actions.
+  ApplicationBuilder lifecycle(Map<String, dynamic> hooks) {
+    _definition['lifecycle'] = hooks;
+    return this;
+  }
+
+  /// Define the application's templates by name (09 §9.2).
+  ApplicationBuilder templates(Map<String, Map<String, dynamic>> templates) {
+    _definition['templates'] = templates;
+    return this;
+  }
+
+  /// Declare the permissions the application asks for (07).
+  ApplicationBuilder permissions(Map<String, dynamic> permissions) {
+    _definition['permissions'] = permissions['permissions'] ?? permissions;
+    return this;
+  }
+
+  /// Declare the channels open for as long as the application runs.
+  ApplicationBuilder channels(Map<String, dynamic> channelDefs) {
+    _definition['channels'] = channelDefs['channels'] ?? channelDefs;
+    return this;
+  }
+
+  /// Set how actions taken without a network are held and sent (15 §15.2.3):
+  /// the queue's [maxSize] (0: no limit), what [overflow] does to an action
+  /// past it (`dropOldest`, `rejectNewest`, `error`), the dispatch
+  /// [strategy] (`sequential`, `parallel`, `smart`) and what [onConflict]
+  /// does (`clientWins`, `serverWins`, `lastWriteWins`, `merge`, `manual`).
+  ApplicationBuilder sync({
+    int? maxSize,
+    String? overflow,
+    String? strategy,
+    String? onConflict,
+  }) {
+    final queue = <String, dynamic>{
+      if (maxSize != null) 'maxSize': maxSize,
+      if (overflow != null) 'overflow': overflow,
+      if (strategy != null) 'strategy': strategy,
+    };
+    _definition['sync'] = <String, dynamic>{
+      if (queue.isNotEmpty) 'queue': queue,
+      if (onConflict != null) 'onConflict': onConflict,
+    };
+    return this;
+  }
+
+  /// Pin the form factor class responsive values and widgets use
+  /// (14 §14.1.3): `auto`, `compact`, `medium`, `expanded`, `large`,
+  /// `extraLarge` or `embedded`.
+  ApplicationBuilder responsive({required String formFactor}) {
+    _definition['responsive'] = <String, dynamic>{'formFactor': formFactor};
+    return this;
+  }
+
+  /// Set the widths, in logical pixels, at which each form factor class
+  /// begins (14 §14.1.2), by class name.
+  ApplicationBuilder breakpoints(Map<String, num> boundaries) {
+    _definition['breakpoints'] = boundaries;
+    return this;
+  }
+
   /// Reference remote template libraries per spec § 9.11.1.
   /// Each entry is a `{ uri, version?, integrity? }` map.
   ApplicationBuilder templateLibraries(
@@ -350,7 +422,57 @@ class PageBuilder {
     return this;
   }
 
-  /// Set the DSL version the page targets (spec §1.7), e.g. `1.4`.
+  /// Set the page-lifetime hooks (01 §1.5): `onInit`, `onReady`, `onMount`,
+  /// `onPause`, `onResume`, `onUnmount`, `onDestroy`, each an action or a
+  /// list of actions. Hooks set earlier by name are kept unless named here.
+  PageBuilder lifecycle(Map<String, dynamic> hooks) {
+    _definition['lifecycle'] = <String, dynamic>{
+      ...?(_definition['lifecycle'] as Map<String, dynamic>?),
+      ...hooks,
+    };
+    return this;
+  }
+
+  /// Replace theme values for this page (05).
+  PageBuilder themeOverride(Map<String, dynamic> theme) {
+    _definition['themeOverride'] = theme;
+    return this;
+  }
+
+  /// Pin the form factor class this page uses (14 §14.1.3): `auto`,
+  /// `compact`, `medium`, `expanded`, `large`, `extraLarge` or `embedded`.
+  PageBuilder responsive({required String formFactor}) {
+    _definition['responsive'] = <String, dynamic>{'formFactor': formFactor};
+    return this;
+  }
+
+  /// Set the page's validation block.
+  PageBuilder validation(Map<String, dynamic> validation) {
+    _definition['validation'] = validation;
+    return this;
+  }
+
+  /// Set the handlers of named events (14 §14.8).
+  PageBuilder on(Map<String, dynamic> handlers) {
+    _definition['on'] = handlers;
+    return this;
+  }
+
+  /// Set what runs when the orientation changes (14 §14.4.1): an action or
+  /// a list of actions.
+  PageBuilder onOrientationChange(Object actions) {
+    _definition['onOrientationChange'] = actions;
+    return this;
+  }
+
+  /// Ask the host to hold an orientation (14 §14.4.2): `portrait`,
+  /// `landscape` or `any`.
+  PageBuilder lockOrientation(String orientation) {
+    _definition['lockOrientation'] = orientation;
+    return this;
+  }
+
+  /// Set the DSL version the page targets (spec §1.7), e.g. `1.5`.
   PageBuilder version(String version) {
     _definition['version'] = version;
     return this;
@@ -365,6 +487,13 @@ class PageBuilder {
   /// Declare bidirectional channels (v1.1)
   PageBuilder channels(Map<String, dynamic> channelDefs) {
     _definition['channels'] = channelDefs['channels'] ?? channelDefs;
+    return this;
+  }
+
+  /// Declare the MCP resources the page shows (v1.5, 03 §3.5.6), by name;
+  /// each is a [MCPUIJsonGenerator.declaredResource].
+  PageBuilder resources(Map<String, Map<String, dynamic>> declared) {
+    _definition['resources'] = declared;
     return this;
   }
 

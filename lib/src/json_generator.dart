@@ -1157,6 +1157,13 @@ class MCPUIJsonGenerator {
     Map<String, dynamic>? params,
     Map<String, dynamic>? onSuccess,
     Map<String, dynamic>? onError,
+    String? id,
+    String? bindResult,
+    int? timeoutMs,
+    Map<String, dynamic>? onTimeout,
+    bool? cancellable,
+    Map<String, dynamic>? onCancel,
+    Object? loading,
   }) {
     return {
       'type': 'tool',
@@ -1164,6 +1171,13 @@ class MCPUIJsonGenerator {
       if (params != null) 'params': params,
       if (onSuccess != null) 'onSuccess': onSuccess,
       if (onError != null) 'onError': onError,
+      if (id != null) 'id': id,
+      if (bindResult != null) 'bindResult': bindResult,
+      if (timeoutMs != null) 'timeout': timeoutMs,
+      if (onTimeout != null) 'onTimeout': onTimeout,
+      if (cancellable != null) 'cancellable': cancellable,
+      if (onCancel != null) 'onCancel': onCancel,
+      if (loading != null) 'loading': loading,
     };
   }
 
@@ -1174,6 +1188,7 @@ class MCPUIJsonGenerator {
     @Deprecated('Use binding instead') String? path,
     dynamic value,
     num? amount,
+    int? index,
   }) {
     final effectiveBinding = binding ?? path;
     return {
@@ -1182,6 +1197,7 @@ class MCPUIJsonGenerator {
       if (effectiveBinding != null) 'binding': effectiveBinding,
       if (value != null) 'value': value,
       if (amount != null) 'amount': amount,
+      if (index != null) 'index': index,
     };
   }
 
@@ -1190,14 +1206,20 @@ class MCPUIJsonGenerator {
     required String action,
     String? route,
     Map<String, dynamic>? params,
-    int? index, // Tab/page index for setIndex action
+    Object? index,
+    Map<String, dynamic>? transition,
+    String? url,
+    String? target,
   }) {
     return {
       'type': 'navigation',
       'action': action,
       if (route != null) 'route': route,
       if (params != null) 'params': params,
-      if (index != null) 'index': index, // Added index parameter per spec
+      if (index != null) 'index': index,
+      if (transition != null) 'transition': transition,
+      if (url != null) 'url': url,
+      if (target != null) 'target': target,
     };
   }
 
@@ -1262,20 +1284,62 @@ class MCPUIJsonGenerator {
     return {'connection': connectionId};
   }
 
+  /// A declared MCP resource (v1.5, 03 §3.5.6): read while the page or
+  /// application that declares it is mounted, and read as
+  /// `{{resources.<name>.value}}`. With [subscribe] the server keeps sending
+  /// its changes.
+  static Map<String, dynamic> declaredResource({
+    required String uri,
+    bool subscribe = false,
+    Object? onUpdate,
+    Object? onError,
+  }) =>
+      {
+        'uri': uri,
+        if (subscribe) 'subscribe': true,
+        if (onUpdate != null) 'onUpdate': onUpdate,
+        if (onError != null) 'onError': onError,
+      };
+
+  /// Reads the declared resource [name] again (v1.5, 04 §4.5).
+  static Map<String, dynamic> refreshResource(
+    String name, {
+    Map<String, dynamic>? onSuccess,
+    Map<String, dynamic>? onError,
+  }) =>
+      {
+        'type': 'resource',
+        'action': 'refresh',
+        'name': name,
+        if (onSuccess != null) 'onSuccess': onSuccess,
+        if (onError != null) 'onError': onError,
+      };
+
   /// Create a resource action (MCP UI DSL v1.0 spec)
   static Map<String, dynamic> resourceAction({
     required String uri,
+    String action = 'subscribe',
     String? binding,
     @Deprecated('Use binding instead') String? target,
+    bool? autoUnsubscribe,
+    Map<String, dynamic>? onSubscriptionError,
+    Map<String, dynamic>? onSuccess,
+    @Deprecated('Not part of the DSL: a subscription delivers its updates')
     Duration? refreshInterval,
+    @Deprecated('Not part of the DSL: bind the value and read the binding')
     Map<String, dynamic>? onUpdate,
     Map<String, dynamic>? onError,
   }) {
     final effectiveBinding = binding ?? target;
     return {
       'type': 'resource',
+      'action': action,
       'uri': uri,
       if (effectiveBinding != null) 'binding': effectiveBinding,
+      if (autoUnsubscribe != null) 'autoUnsubscribe': autoUnsubscribe,
+      if (onSubscriptionError != null)
+        'onSubscriptionError': onSubscriptionError,
+      if (onSuccess != null) 'onSuccess': onSuccess,
       if (refreshInterval != null)
         'refreshInterval': refreshInterval.inMilliseconds,
       if (onUpdate != null) 'onUpdate': onUpdate,
@@ -1287,11 +1351,30 @@ class MCPUIJsonGenerator {
   static Map<String, dynamic> batchAction({
     required List<Map<String, dynamic>> actions,
     bool? sequential,
+    bool? stopOnError,
   }) {
     return {
       'type': 'batch',
       'actions': actions,
       if (sequential != null) 'sequential': sequential,
+      if (stopOnError != null) 'stopOnError': stopOnError,
+    };
+  }
+
+  /// [action] as one a `cancel` action may end (spec § 4.15): a group, a
+  /// `client.*` action or a `resource` read. [id] is what the `cancel`
+  /// names, the action's type where it is left out; [onCancel] runs when it
+  /// is cancelled.
+  static Map<String, dynamic> withCancellation(
+    Map<String, dynamic> action, {
+    String? id,
+    Map<String, dynamic>? onCancel,
+  }) {
+    return {
+      ...action,
+      'cancellable': true,
+      if (id != null) 'id': id,
+      if (onCancel != null) 'onCancel': onCancel,
     };
   }
 
@@ -1312,21 +1395,36 @@ class MCPUIJsonGenerator {
   /// Run several actions concurrently (spec § 4 — `parallel`).
   static Map<String, dynamic> parallelAction({
     required List<Map<String, dynamic>> actions,
+    Map<String, dynamic>? onAllComplete,
+    Map<String, dynamic>? onAnyError,
   }) {
-    return {'type': 'parallel', 'actions': actions};
+    return {
+      'type': 'parallel',
+      'actions': actions,
+      if (onAllComplete != null) 'onAllComplete': onAllComplete,
+      if (onAnyError != null) 'onAnyError': onAnyError,
+    };
   }
 
   /// Run several actions in declared order (spec § 4 — `sequence`).
   static Map<String, dynamic> sequenceAction({
     required List<Map<String, dynamic>> actions,
+    bool? stopOnError,
+    Map<String, dynamic>? onComplete,
   }) {
-    return {'type': 'sequence', 'actions': actions};
+    return {
+      'type': 'sequence',
+      'actions': actions,
+      if (stopOnError != null) 'stopOnError': stopOnError,
+      if (onComplete != null) 'onComplete': onComplete,
+    };
   }
 
-  /// Cancel a previously-dispatched in-flight action by [actionId].
+  /// Cancel a previously-dispatched in-flight action: [actionId] is its `id`,
+  /// or the tool name of a tool action that has none.
   /// Spec § 4 — `cancel`.
   static Map<String, dynamic> cancelAction({required String actionId}) {
-    return {'type': 'cancel', 'actionId': actionId};
+    return {'type': 'cancel', 'target': actionId};
   }
 
   /// Show a transient notification (spec § 4 — `notification`).
@@ -1334,27 +1432,50 @@ class MCPUIJsonGenerator {
     required String message,
     String? severity,
     int? durationMs,
+    String? position,
+    Map<String, dynamic>? action,
   }) {
     return {
       'type': 'notification',
       'message': message,
       if (severity != null) 'severity': severity,
       if (durationMs != null) 'duration': durationMs,
+      if (position != null) 'position': position,
+      if (action != null) 'action': action,
     };
   }
 
-  /// Trigger a pre-defined animation (spec § 4 — `animation`).
+  /// Animate the widget whose id is [target] (spec § 4.10, § 16.2): a
+  /// ready-made [animation], or one [property] driven [from] a value [to]
+  /// another.
   static Map<String, dynamic> animationAction({
     required String target,
     String? animation,
+    String? property,
+    Object? from,
+    Object? to,
     int? durationMs,
+    Object? curve,
+    int? delayMs,
+    Object? repeat,
+    bool? reverse,
+    Map<String, dynamic>? onComplete,
+    @Deprecated('Not part of the DSL')
     Map<String, dynamic>? params,
   }) {
     return {
       'type': 'animation',
       'target': target,
       if (animation != null) 'animation': animation,
+      if (property != null) 'property': property,
+      if (from != null) 'from': from,
+      if (to != null) 'to': to,
       if (durationMs != null) 'duration': durationMs,
+      if (curve != null) 'curve': curve,
+      if (delayMs != null) 'delay': delayMs,
+      if (repeat != null) 'repeat': repeat,
+      if (reverse != null) 'reverse': reverse,
+      if (onComplete != null) 'onComplete': onComplete,
       if (params != null) 'params': params,
     };
   }
@@ -1362,8 +1483,13 @@ class MCPUIJsonGenerator {
   /// Open a dialog declared elsewhere (spec § 4 — `dialog`).
   static Map<String, dynamic> dialogAction({
     required Map<String, dynamic> dialog,
+    Map<String, dynamic>? onDismiss,
   }) {
-    return {'type': 'dialog', 'dialog': dialog};
+    return {
+      'type': 'dialog',
+      'dialog': dialog,
+      if (onDismiss != null) 'onDismiss': onDismiss,
+    };
   }
 
   /// Submit the enclosing `form` (spec § 4.22).
@@ -1471,11 +1597,13 @@ class MCPUIJsonGenerator {
   static Map<String, dynamic> permissionAction({
     required List<String> permissions,
     String action = 'revoke',
+    Map<String, dynamic>? onComplete,
   }) {
     return {
       'type': 'permission',
       'action': action,
       'permissions': permissions,
+      if (onComplete != null) 'onComplete': onComplete,
     };
   }
 
@@ -1496,6 +1624,7 @@ class MCPUIJsonGenerator {
     String? id,
     double? volume,
     bool? loop,
+    Map<String, dynamic>? onError,
   }) {
     return {
       'type': 'sound.play',
@@ -1503,6 +1632,7 @@ class MCPUIJsonGenerator {
       if (id != null) 'id': id,
       if (volume != null) 'volume': volume,
       if (loop != null) 'loop': loop,
+      if (onError != null) 'onError': onError,
     };
   }
 
@@ -1545,12 +1675,14 @@ class MCPUIJsonGenerator {
   /// Read or write OS clipboard (spec § 8.2.3 — `client.clipboard`).
   static Map<String, dynamic> clientClipboardAction({
     required String operation,
-    String? value,
+    Object? value,
   }) {
     return {
       'type': 'client.clipboard',
-      'operation': operation,
-      if (value != null) 'value': value,
+      'params': {
+        'action': operation,
+        if (value != null) 'content': value,
+      },
     };
   }
 
@@ -1569,6 +1701,8 @@ class MCPUIJsonGenerator {
   }
 
   /// Read a key from local storage (spec § 8.2.4 — `client.storage.get`).
+  /// The result is stored at the state path [binding], which the action
+  /// writes as `bindResult`.
   static Map<String, dynamic> clientStorageGetAction({
     required String key,
     String? binding,
@@ -1576,7 +1710,7 @@ class MCPUIJsonGenerator {
     return {
       'type': 'client.storage.get',
       'key': key,
-      if (binding != null) 'binding': binding,
+      if (binding != null) 'bindResult': binding,
     };
   }
 
@@ -2497,6 +2631,29 @@ class MCPUIJsonGenerator {
     );
   }
 
+  // ===== Confirmation =====
+
+  /// The client action [action] with a confirmation put to the person
+  /// before it is performed (spec 04 §4.12).
+  ///
+  /// With [message] the host asks that sentence (`confirmMessage`); without
+  /// one it asks in its own words (`requireConfirmation`). The window is the
+  /// host's: an action that is not confirmed fails with `CANCELED`, and on a
+  /// host that supplies no confirmation the action is not performed and
+  /// fails with `UNSUPPORTED`, so pair it with an `onError`.
+  static Map<String, dynamic> withConfirmation(
+    Map<String, dynamic> action, {
+    String? message,
+  }) {
+    return {
+      ...action,
+      if (message != null)
+        'confirmMessage': message
+      else
+        'requireConfirmation': true,
+    };
+  }
+
   // ===== v1.1 Client Action Helpers =====
 
   /// Generate client.selectFile action (v1.1)
@@ -2546,7 +2703,7 @@ class MCPUIJsonGenerator {
   /// Generate client.writeFile action (v1.1)
   static Map<String, dynamic> clientWriteFile({
     required String path,
-    required String content,
+    required Object content,
     String? confirmMessage,
     Map<String, dynamic>? onSuccess,
     Map<String, dynamic>? onError,
@@ -2563,7 +2720,7 @@ class MCPUIJsonGenerator {
 
   /// Generate client.saveFile action (save-as dialog) (v1.1)
   static Map<String, dynamic> clientSaveFile({
-    required String content,
+    required Object content,
     String? defaultName,
     List<Map<String, dynamic>>? filters,
     Map<String, dynamic>? onSuccess,
@@ -2572,7 +2729,7 @@ class MCPUIJsonGenerator {
     return {
       'type': 'client.saveFile',
       'content': content,
-      if (defaultName != null) 'defaultName': defaultName,
+      if (defaultName != null) 'fileName': defaultName,
       if (filters != null) 'filters': filters,
       if (onSuccess != null) 'onSuccess': onSuccess,
       if (onError != null) 'onError': onError,
@@ -2675,6 +2832,23 @@ class MCPUIJsonGenerator {
     };
   }
 
+  /// Marks a declared permission category with when it is asked for
+  /// (spec 08 §8.4.2): `upfront` when the page opens, `justInTime` when its
+  /// first action fires, `contextual` when the page's own UI calls for it.
+  ///
+  /// ```dart
+  /// MCPUIJsonGenerator.filePermissions(
+  ///   read: MCPUIJsonGenerator.withRequestTiming(
+  ///       {'paths': ['./data']}, 'upfront'),
+  /// );
+  /// ```
+  static Map<String, dynamic> withRequestTiming(
+    Map<String, dynamic> category,
+    String timing,
+  ) {
+    return {...category, 'requestTiming': timing};
+  }
+
   /// Generate file permission definition (v1.1)
   static Map<String, dynamic> filePermissions({
     Map<String, dynamic>? read,
@@ -2689,20 +2863,33 @@ class MCPUIJsonGenerator {
   /// Generate network permission definition (v1.1)
   static Map<String, dynamic> networkPermissions({
     Map<String, dynamic>? http,
+    Map<String, dynamic>? websocket,
   }) {
     return {
       if (http != null) 'http': http,
+      if (websocket != null) 'websocket': websocket,
     };
   }
 
   /// Generate system permission definition (v1.1)
+  ///
+  /// [clipboard], [notification] and [microphone] (since v1.5) are declared
+  /// with `true`, or with an object where they carry a field of their own:
+  /// `{'requestTiming': 'upfront'}`, and for the microphone
+  /// `{'requireConfirmation': false}` (spec 08 §8.4.2).
   static Map<String, dynamic> systemPermissions({
     List<String>? info,
     Map<String, dynamic>? exec,
+    Object? clipboard,
+    Object? notification,
+    Object? microphone,
   }) {
     return {
       if (info != null) 'info': info,
       if (exec != null) 'exec': exec,
+      if (clipboard != null) 'clipboard': clipboard,
+      if (notification != null) 'notification': notification,
+      if (microphone != null) 'microphone': microphone,
     };
   }
 
@@ -2809,18 +2996,19 @@ class MCPUIJsonGenerator {
     };
   }
 
-  /// Generate `channel.start` / `stop` / `restart` / `toggle` / `send`
-  /// lifecycle action (spec § 8.6.3 canonical shape).
+  /// Generate a channel action: `type: "channel"` with the bare operation
+  /// `start` / `stop` / `restart` / `toggle` / `send` (spec § 4.13).
+  /// [payload] is what `send` sends: any JSON value or a binding.
   static Map<String, dynamic> channelAction({
     required String channel,
     required String action,
-    Map<String, dynamic>? payload,
+    Object? payload,
   }) {
     return {
       'type': 'channel',
-      'action': action.startsWith('channel.') ? action : 'channel.$action',
+      'action': action.replaceFirst('channel.', ''),
       'channel': channel,
-      if (payload != null) 'payload': payload,
+      if (payload != null) 'data': payload,
     };
   }
 

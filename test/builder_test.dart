@@ -151,4 +151,63 @@ void main() {
       expect(gridView['childAspectRatio'], 1.5);
     });
   });
+
+  group('application and page settings', () {
+    test('every application setting of the schema has a builder', () {
+      final app = MCPUIBuilder.application(title: 'A', version: '1.5')
+          .lifecycle({
+            'onInit': {'type': 'tool', 'tool': 'load'}
+          })
+          .templates({
+            'row': {'content': <String, dynamic>{'type': 'text', 'content': 'x'}}
+          })
+          .permissions({'network': <String, dynamic>{}})
+          .channels({'c': <String, dynamic>{'type': 'timer'}})
+          .sync(maxSize: 10, overflow: 'rejectNewest', strategy: 'smart', onConflict: 'merge')
+          .responsive(formFactor: 'compact')
+          .breakpoints({'medium': 500})
+          .build();
+      expect(app['lifecycle'], {
+        'onInit': {'type': 'tool', 'tool': 'load'}
+      });
+      expect(app['templates'], contains('row'));
+      expect(app['permissions'], contains('network'));
+      expect(app['channels'], contains('c'));
+      expect(app['sync'], {
+        'queue': {'maxSize': 10, 'overflow': 'rejectNewest', 'strategy': 'smart'},
+        'onConflict': 'merge',
+      });
+      expect(app['responsive'], {'formFactor': 'compact'});
+      expect(app['breakpoints'], {'medium': 500});
+    });
+
+    test('sync leaves out what is not set', () {
+      final app = MCPUIBuilder.application(title: 'A', version: '1.5').sync(onConflict: 'manual').build();
+      expect(app['sync'], {'onConflict': 'manual'});
+    });
+
+    test('every page setting of the schema has a builder', () {
+      final page = MCPUIBuilder.page(title: 'P')
+          .onInit([
+            {'type': 'tool', 'tool': 'a'}
+          ])
+          .lifecycle({
+            'onPause': {'type': 'tool', 'tool': 'b'}
+          })
+          .themeOverride({'mode': 'dark'})
+          .responsive(formFactor: 'expanded')
+          .validation({'mode': 'onSubmit'})
+          .on({'shake': <String, dynamic>{'type': 'tool', 'tool': 'c'}})
+          .onOrientationChange({'type': 'tool', 'tool': 'd'})
+          .lockOrientation('portrait')
+          .build();
+      expect((page['lifecycle'] as Map).keys, ['onInit', 'onPause']);
+      expect(page['themeOverride'], {'mode': 'dark'});
+      expect(page['responsive'], {'formFactor': 'expanded'});
+      expect(page['validation'], {'mode': 'onSubmit'});
+      expect(page['on'], contains('shake'));
+      expect(page['onOrientationChange'], {'type': 'tool', 'tool': 'd'});
+      expect(page['lockOrientation'], 'portrait');
+    });
+  });
 }

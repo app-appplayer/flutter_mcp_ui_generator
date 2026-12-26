@@ -25,6 +25,11 @@ class MCPUIWidgetBuilders {
     dynamic accessibility,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'accessibleWrapper',
@@ -40,6 +45,11 @@ class MCPUIWidgetBuilders {
       if (accessibility != null) 'accessibility': accessibility,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -63,6 +73,11 @@ class MCPUIWidgetBuilders {
     dynamic icon,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'accordion',
@@ -73,6 +88,11 @@ class MCPUIWidgetBuilders {
       if (icon != null) 'icon': icon,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -98,6 +118,11 @@ class MCPUIWidgetBuilders {
     dynamic elevation,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'alertDialog',
@@ -117,6 +142,11 @@ class MCPUIWidgetBuilders {
       if (elevation != null) 'elevation': elevation,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -128,6 +158,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'align',
@@ -137,6 +172,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -150,6 +190,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'animatedAlign',
@@ -160,6 +205,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -185,6 +235,11 @@ class MCPUIWidgetBuilders {
     dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'animatedContainer',
@@ -205,6 +260,11 @@ class MCPUIWidgetBuilders {
       if (child != null) 'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -221,6 +281,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'animatedDefaultTextStyle',
@@ -231,6 +296,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -245,6 +315,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'animatedOpacity',
@@ -255,6 +330,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -264,6 +344,8 @@ class MCPUIWidgetBuilders {
   static Map<String, dynamic> animatedPositioned({
     dynamic top,
     dynamic right,
+    dynamic start,
+    dynamic end,
     dynamic bottom,
     dynamic left,
     dynamic width,
@@ -274,11 +356,18 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'animatedPositioned',
       if (top != null) 'top': top,
       if (right != null) 'right': right,
+      if (start != null) 'start': start,
+      if (end != null) 'end': end,
       if (bottom != null) 'bottom': bottom,
       if (left != null) 'left': left,
       if (width != null) 'width': width,
@@ -289,6 +378,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -298,6 +392,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'aspectRatio',
@@ -305,6 +404,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -320,6 +424,11 @@ class MCPUIWidgetBuilders {
     num? radius,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'avatar',
@@ -333,6 +442,11 @@ class MCPUIWidgetBuilders {
       if (radius != null) 'radius': radius,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -349,6 +463,11 @@ class MCPUIWidgetBuilders {
     dynamic textColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'badge',
@@ -363,6 +482,11 @@ class MCPUIWidgetBuilders {
       if (textColor != null) 'textColor': textColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -374,6 +498,11 @@ class MCPUIWidgetBuilders {
     dynamic onClose,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'banner',
@@ -383,6 +512,11 @@ class MCPUIWidgetBuilders {
       if (onClose != null) 'onClose': onClose,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -401,6 +535,11 @@ class MCPUIWidgetBuilders {
     dynamic backgroundColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'barcode',
@@ -413,6 +552,11 @@ class MCPUIWidgetBuilders {
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -423,6 +567,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'baseline',
@@ -431,6 +580,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -459,6 +613,11 @@ class MCPUIWidgetBuilders {
     num? currentIndex,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'bottomNavigation',
@@ -485,6 +644,11 @@ class MCPUIWidgetBuilders {
       if (currentIndex != null) 'currentIndex': currentIndex,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -506,6 +670,11 @@ class MCPUIWidgetBuilders {
     dynamic elevation,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'bottomSheet',
@@ -525,6 +694,11 @@ class MCPUIWidgetBuilders {
       if (elevation != null) 'elevation': elevation,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -546,6 +720,11 @@ class MCPUIWidgetBuilders {
     dynamic decoration,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'box',
@@ -563,6 +742,11 @@ class MCPUIWidgetBuilders {
       if (decoration != null) 'decoration': decoration,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -576,6 +760,11 @@ class MCPUIWidgetBuilders {
     num? maxItems,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'breadcrumb',
@@ -584,6 +773,11 @@ class MCPUIWidgetBuilders {
       if (maxItems != null) 'maxItems': maxItems,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -610,6 +804,11 @@ class MCPUIWidgetBuilders {
     dynamic submit,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'button',
@@ -634,6 +833,11 @@ class MCPUIWidgetBuilders {
       if (submit != null) 'submit': submit,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -659,6 +863,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'calendar',
@@ -682,6 +891,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -693,12 +907,22 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'canvas',
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -715,6 +939,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'card',
@@ -729,6 +958,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -752,6 +986,11 @@ class MCPUIWidgetBuilders {
     dynamic onPageChanged,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'carousel',
@@ -768,6 +1007,11 @@ class MCPUIWidgetBuilders {
       if (onPageChanged != null) 'onPageChanged': onPageChanged,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -778,6 +1022,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'center',
@@ -786,6 +1035,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -829,6 +1083,11 @@ class MCPUIWidgetBuilders {
     String? title,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     final out = <String, dynamic>{
       'type': 'chart',
@@ -848,6 +1107,11 @@ class MCPUIWidgetBuilders {
       if (title != null) 'title': title,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
     if (options_responsive != null) _put(out, const ['options', 'responsive'], options_responsive);
     if (options_animation_duration != null) _put(out, const ['options', 'animation', 'duration'], options_animation_duration);
@@ -883,6 +1147,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'checkbox',
@@ -895,6 +1164,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -911,6 +1185,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'checkboxGroup',
@@ -925,6 +1204,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -948,6 +1232,11 @@ class MCPUIWidgetBuilders {
     dynamic onPressed,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'chip',
@@ -969,6 +1258,11 @@ class MCPUIWidgetBuilders {
       if (onPressed != null) 'onPressed': onPressed,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -978,6 +1272,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'clipOval',
@@ -985,6 +1284,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -995,6 +1299,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'clipRRect',
@@ -1003,6 +1312,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1028,6 +1342,11 @@ class MCPUIWidgetBuilders {
     dynamic change,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'codeEditor',
@@ -1051,6 +1370,11 @@ class MCPUIWidgetBuilders {
       if (change != null) 'change': change,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1067,6 +1391,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'colorPicker',
@@ -1081,6 +1410,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1107,6 +1441,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'combobox',
@@ -1123,6 +1462,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1136,6 +1480,11 @@ class MCPUIWidgetBuilders {
     dynamic default_,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'conditional',
@@ -1147,6 +1496,11 @@ class MCPUIWidgetBuilders {
       if (default_ != null) 'default': default_,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1163,6 +1517,11 @@ class MCPUIWidgetBuilders {
     bool? enabled,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'contextMenu',
@@ -1171,6 +1530,11 @@ class MCPUIWidgetBuilders {
       if (enabled != null) 'enabled': enabled,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1192,6 +1556,11 @@ class MCPUIWidgetBuilders {
     String? title,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'customDialog',
@@ -1211,6 +1580,11 @@ class MCPUIWidgetBuilders {
       if (title != null) 'title': title,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1221,6 +1595,11 @@ class MCPUIWidgetBuilders {
     dynamic onTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dashboard',
@@ -1229,6 +1608,11 @@ class MCPUIWidgetBuilders {
       if (onTap != null) 'onTap': onTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1251,6 +1635,11 @@ class MCPUIWidgetBuilders {
     dynamic onRowTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dataTable',
@@ -1269,6 +1658,11 @@ class MCPUIWidgetBuilders {
       if (onRowTap != null) 'onRowTap': onRowTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1287,6 +1681,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dateField',
@@ -1303,6 +1702,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1322,6 +1726,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'datePicker',
@@ -1339,6 +1748,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1359,6 +1773,11 @@ class MCPUIWidgetBuilders {
     dynamic value,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dateRangePicker',
@@ -1377,6 +1796,11 @@ class MCPUIWidgetBuilders {
       if (value != null) 'value': value,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1400,6 +1824,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dateTimePicker',
@@ -1416,6 +1845,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1438,6 +1872,11 @@ class MCPUIWidgetBuilders {
     dynamic children,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'decoration',
@@ -1455,6 +1894,11 @@ class MCPUIWidgetBuilders {
       if (children != null) 'children': children,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1474,6 +1918,11 @@ class MCPUIWidgetBuilders {
     dynamic highlightLines,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'diffViewer',
@@ -1486,6 +1935,11 @@ class MCPUIWidgetBuilders {
       if (highlightLines != null) 'highlightLines': highlightLines,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1499,6 +1953,11 @@ class MCPUIWidgetBuilders {
     num? endIndent,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'divider',
@@ -1510,6 +1969,11 @@ class MCPUIWidgetBuilders {
       if (endIndent != null) 'endIndent': endIndent,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1523,6 +1987,11 @@ class MCPUIWidgetBuilders {
     dynamic onDragLeave,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'dragTarget',
@@ -1534,6 +2003,11 @@ class MCPUIWidgetBuilders {
       if (onDragLeave != null) 'onDragLeave': onDragLeave,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1552,6 +2026,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'draggable',
@@ -1568,6 +2047,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1587,6 +2071,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'drawer',
@@ -1604,6 +2093,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1614,6 +2108,11 @@ class MCPUIWidgetBuilders {
     dynamic onError,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'errorBoundary',
@@ -1622,6 +2121,11 @@ class MCPUIWidgetBuilders {
       if (onError != null) 'onError': onError,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1635,6 +2139,11 @@ class MCPUIWidgetBuilders {
     bool? showDetails,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'errorRecovery',
@@ -1646,6 +2155,11 @@ class MCPUIWidgetBuilders {
       if (showDetails != null) 'showDetails': showDetails,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1655,6 +2169,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'expanded',
@@ -1662,6 +2181,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1683,6 +2207,11 @@ class MCPUIWidgetBuilders {
     dynamic backgroundColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'fileExplorer',
@@ -1702,6 +2231,11 @@ class MCPUIWidgetBuilders {
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1741,6 +2275,11 @@ class MCPUIWidgetBuilders {
     dynamic value,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'fileInput',
@@ -1760,6 +2299,11 @@ class MCPUIWidgetBuilders {
       if (value != null) 'value': value,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1771,6 +2315,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'fittedBox',
@@ -1780,6 +2329,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1790,6 +2344,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'flexible',
@@ -1798,6 +2357,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1826,6 +2390,11 @@ class MCPUIWidgetBuilders {
     dynamic onLongPress,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'floatingActionButton',
@@ -1852,6 +2421,11 @@ class MCPUIWidgetBuilders {
       if (onLongPress != null) 'onLongPress': onLongPress,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1863,6 +2437,11 @@ class MCPUIWidgetBuilders {
     String? alignment,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'flow',
@@ -1872,6 +2451,11 @@ class MCPUIWidgetBuilders {
       if (alignment != null) 'alignment': alignment,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1882,6 +2466,11 @@ class MCPUIWidgetBuilders {
     dynamic onSubmit,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'form',
@@ -1890,6 +2479,11 @@ class MCPUIWidgetBuilders {
       if (onSubmit != null) 'onSubmit': onSubmit,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1901,6 +2495,11 @@ class MCPUIWidgetBuilders {
     dynamic alignment,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'fractionallySized',
@@ -1910,6 +2509,11 @@ class MCPUIWidgetBuilders {
       if (alignment != null) 'alignment': alignment,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1935,6 +2539,11 @@ class MCPUIWidgetBuilders {
     num? rowHeight,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'gantt',
@@ -1948,6 +2557,11 @@ class MCPUIWidgetBuilders {
       if (rowHeight != null) 'rowHeight': rowHeight,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -1978,6 +2592,11 @@ class MCPUIWidgetBuilders {
     num? staleAfter,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'gauge',
@@ -2006,6 +2625,11 @@ class MCPUIWidgetBuilders {
       if (staleAfter != null) 'staleAfter': staleAfter,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2021,6 +2645,11 @@ class MCPUIWidgetBuilders {
     dynamic onPanEnd,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'gestureDetector',
@@ -2034,6 +2663,11 @@ class MCPUIWidgetBuilders {
       if (onPanEnd != null) 'onPanEnd': onPanEnd,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2062,6 +2696,11 @@ class MCPUIWidgetBuilders {
     dynamic xAxis,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'graph',
@@ -2088,6 +2727,11 @@ class MCPUIWidgetBuilders {
       if (xAxis != null) 'xAxis': xAxis,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2111,6 +2755,11 @@ class MCPUIWidgetBuilders {
     dynamic template,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'grid',
@@ -2132,6 +2781,11 @@ class MCPUIWidgetBuilders {
       if (template != null) 'template': template,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2156,6 +2810,11 @@ class MCPUIWidgetBuilders {
     dynamic foregroundColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'headerBar',
@@ -2178,6 +2837,11 @@ class MCPUIWidgetBuilders {
       if (foregroundColor != null) 'foregroundColor': foregroundColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2200,6 +2864,11 @@ class MCPUIWidgetBuilders {
     dynamic onCellTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     final out = <String, dynamic>{
       'type': 'heatmap',
@@ -2218,6 +2887,11 @@ class MCPUIWidgetBuilders {
       if (onCellTap != null) 'onCellTap': onCellTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
     if (colorRange_low != null) _put(out, const ['colorRange', 'low'], colorRange_low);
     if (colorRange_high != null) _put(out, const ['colorRange', 'high'], colorRange_high);
@@ -2237,6 +2911,11 @@ class MCPUIWidgetBuilders {
     dynamic flightShuttleBuilder,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'hero',
@@ -2246,6 +2925,11 @@ class MCPUIWidgetBuilders {
       if (flightShuttleBuilder != null) 'flightShuttleBuilder': flightShuttleBuilder,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2275,6 +2959,11 @@ class MCPUIWidgetBuilders {
     dynamic shader,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'icon',
@@ -2285,6 +2974,11 @@ class MCPUIWidgetBuilders {
       if (shader != null) 'shader': shader,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2306,6 +3000,11 @@ class MCPUIWidgetBuilders {
     dynamic alignment,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'iconButton',
@@ -2325,6 +3024,11 @@ class MCPUIWidgetBuilders {
       if (alignment != null) 'alignment': alignment,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2347,6 +3051,11 @@ class MCPUIWidgetBuilders {
     String? placeholder,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'image',
@@ -2363,6 +3072,11 @@ class MCPUIWidgetBuilders {
       if (placeholder != null) 'placeholder': placeholder,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2377,6 +3091,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'imageFilter',
@@ -2385,6 +3104,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2398,6 +3122,11 @@ class MCPUIWidgetBuilders {
     String? textDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'indexedStack',
@@ -2409,6 +3138,11 @@ class MCPUIWidgetBuilders {
       if (textDirection != null) 'textDirection': textDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2437,6 +3171,11 @@ class MCPUIWidgetBuilders {
     dynamic onDoubleTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'inkWell',
@@ -2463,6 +3202,11 @@ class MCPUIWidgetBuilders {
       if (onDoubleTap != null) 'onDoubleTap': onDoubleTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2471,12 +3215,22 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'intrinsicHeight',
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2487,6 +3241,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'intrinsicWidth',
@@ -2495,6 +3254,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2521,6 +3285,11 @@ class MCPUIWidgetBuilders {
     bool? optimistic,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'kanban',
@@ -2533,6 +3302,11 @@ class MCPUIWidgetBuilders {
       if (optimistic != null) 'optimistic': optimistic,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2554,6 +3328,11 @@ class MCPUIWidgetBuilders {
     String? fit,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'kenBurnsImage',
@@ -2569,6 +3348,11 @@ class MCPUIWidgetBuilders {
       if (fit != null) 'fit': fit,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2579,6 +3363,11 @@ class MCPUIWidgetBuilders {
     dynamic default_,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'layoutBuilder',
@@ -2587,6 +3376,11 @@ class MCPUIWidgetBuilders {
       if (default_ != null) 'default': default_,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2602,6 +3396,11 @@ class MCPUIWidgetBuilders {
     dynamic onError,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'lazy',
@@ -2615,6 +3414,11 @@ class MCPUIWidgetBuilders {
       if (onError != null) 'onError': onError,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2633,6 +3437,11 @@ class MCPUIWidgetBuilders {
     dynamic onClose,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'lightbox',
@@ -2646,6 +3455,11 @@ class MCPUIWidgetBuilders {
       if (onClose != null) 'onClose': onClose,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2656,6 +3470,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'limitedBox',
@@ -2664,6 +3483,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2681,6 +3505,11 @@ class MCPUIWidgetBuilders {
     required dynamic children,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'linear',
@@ -2694,6 +3523,11 @@ class MCPUIWidgetBuilders {
       'children': children,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2723,6 +3557,11 @@ class MCPUIWidgetBuilders {
     num? staleAfter,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'linearGauge',
@@ -2748,6 +3587,11 @@ class MCPUIWidgetBuilders {
       if (staleAfter != null) 'staleAfter': staleAfter,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2775,6 +3619,11 @@ class MCPUIWidgetBuilders {
     dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'link',
@@ -2789,6 +3638,11 @@ class MCPUIWidgetBuilders {
       if (child != null) 'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2815,6 +3669,11 @@ class MCPUIWidgetBuilders {
     dynamic template,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'list',
@@ -2839,6 +3698,11 @@ class MCPUIWidgetBuilders {
       if (template != null) 'template': template,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2864,6 +3728,11 @@ class MCPUIWidgetBuilders {
     dynamic textColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'listItem',
@@ -2887,6 +3756,11 @@ class MCPUIWidgetBuilders {
       if (textColor != null) 'textColor': textColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2903,6 +3777,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'lottieAnimation',
@@ -2917,6 +3796,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2943,6 +3827,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'map',
@@ -2965,6 +3854,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2974,6 +3868,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'margin',
@@ -2981,6 +3880,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -2998,6 +3902,11 @@ class MCPUIWidgetBuilders {
     dynamic onLinkTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'markdown',
@@ -3013,6 +3922,11 @@ class MCPUIWidgetBuilders {
       if (onLinkTap != null) 'onLinkTap': onLinkTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3042,6 +3956,11 @@ class MCPUIWidgetBuilders {
     String? title,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'mediaPlayer',
@@ -3069,6 +3988,11 @@ class MCPUIWidgetBuilders {
       if (title != null) 'title': title,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3081,6 +4005,11 @@ class MCPUIWidgetBuilders {
     dynamic defaultChild,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'mediaQuery',
@@ -3091,6 +4020,11 @@ class MCPUIWidgetBuilders {
       if (defaultChild != null) 'defaultChild': defaultChild,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3109,6 +4043,11 @@ class MCPUIWidgetBuilders {
     dynamic collapsed,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'menu',
@@ -3119,6 +4058,11 @@ class MCPUIWidgetBuilders {
       if (collapsed != null) 'collapsed': collapsed,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3146,6 +4090,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'multiSelect',
@@ -3162,6 +4111,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3187,6 +4141,11 @@ class MCPUIWidgetBuilders {
     dynamic trailing,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'navigationRail',
@@ -3210,6 +4169,11 @@ class MCPUIWidgetBuilders {
       if (trailing != null) 'trailing': trailing,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3228,6 +4192,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'networkGraph',
@@ -3244,6 +4213,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3269,6 +4243,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'numberField',
@@ -3292,6 +4271,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3310,6 +4294,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'numberStepper',
@@ -3326,6 +4315,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3340,6 +4334,11 @@ class MCPUIWidgetBuilders {
     dynamic isOnline,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'offlineFallback',
@@ -3352,6 +4351,39 @@ class MCPUIWidgetBuilders {
       if (isOnline != null) 'isOnline': isOnline,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
+    };
+  }
+
+  /// Draws one of two subtrees by whether the device has a network ([`15_Offline_Sync.md`](15_Offline_Sync.md) §15.8).
+  static Map<String, dynamic> offlineWrapper({
+    String? mode,
+    dynamic online,
+    dynamic offline,
+    dynamic click,
+    String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
+  }) {
+    return <String, dynamic>{
+      'type': 'offlineWrapper',
+      if (mode != null) 'mode': mode,
+      if (online != null) 'online': online,
+      if (offline != null) 'offline': offline,
+      if (click != null) 'click': click,
+      if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3364,6 +4396,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'opacity',
@@ -3374,6 +4411,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3397,6 +4439,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'otpInput',
@@ -3411,6 +4458,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3420,6 +4472,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'padding',
@@ -3427,6 +4484,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3450,6 +4512,11 @@ class MCPUIWidgetBuilders {
     String? scrollDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'pageView',
@@ -3468,6 +4535,11 @@ class MCPUIWidgetBuilders {
       if (scrollDirection != null) 'scrollDirection': scrollDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3489,6 +4561,11 @@ class MCPUIWidgetBuilders {
     bool? showTotal,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'pagination',
@@ -3502,6 +4579,11 @@ class MCPUIWidgetBuilders {
       if (showTotal != null) 'showTotal': showTotal,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3525,6 +4607,11 @@ class MCPUIWidgetBuilders {
     String? fit,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'pdfViewer',
@@ -3538,6 +4625,11 @@ class MCPUIWidgetBuilders {
       if (fit != null) 'fit': fit,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3554,6 +4646,11 @@ class MCPUIWidgetBuilders {
     dynamic onDeny,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'permissionPrompt',
@@ -3568,6 +4665,11 @@ class MCPUIWidgetBuilders {
       if (onDeny != null) 'onDeny': onDeny,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3580,6 +4682,11 @@ class MCPUIWidgetBuilders {
     dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'placeholder',
@@ -3590,6 +4697,11 @@ class MCPUIWidgetBuilders {
       if (child != null) 'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3615,6 +4727,11 @@ class MCPUIWidgetBuilders {
     bool? dismissOnOutside,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'popover',
@@ -3628,6 +4745,11 @@ class MCPUIWidgetBuilders {
       if (dismissOnOutside != null) 'dismissOnOutside': dismissOnOutside,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3651,6 +4773,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'popupMenuButton',
@@ -3672,6 +4799,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3682,10 +4814,17 @@ class MCPUIWidgetBuilders {
     dynamic bottom,
     dynamic left,
     dynamic right,
+    dynamic start,
+    dynamic end,
     dynamic top,
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'positioned',
@@ -3694,10 +4833,17 @@ class MCPUIWidgetBuilders {
       if (bottom != null) 'bottom': bottom,
       if (left != null) 'left': left,
       if (right != null) 'right': right,
+      if (start != null) 'start': start,
+      if (end != null) 'end': end,
       if (top != null) 'top': top,
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3711,6 +4857,11 @@ class MCPUIWidgetBuilders {
     dynamic backgroundColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'progressBar',
@@ -3722,6 +4873,11 @@ class MCPUIWidgetBuilders {
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3741,6 +4897,11 @@ class MCPUIWidgetBuilders {
     dynamic logo,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'qrCode',
@@ -3753,6 +4914,11 @@ class MCPUIWidgetBuilders {
       if (logo != null) 'logo': logo,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3771,6 +4937,11 @@ class MCPUIWidgetBuilders {
     dynamic fillColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'radio',
@@ -3787,6 +4958,11 @@ class MCPUIWidgetBuilders {
       if (fillColor != null) 'fillColor': fillColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3802,6 +4978,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'radioGroup',
@@ -3815,6 +4996,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3835,6 +5021,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'rangeSlider',
@@ -3853,6 +5044,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3872,6 +5068,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'rating',
@@ -3889,6 +5090,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3908,6 +5114,11 @@ class MCPUIWidgetBuilders {
     bool? keepAspectRatio,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'resizable',
@@ -3922,6 +5133,11 @@ class MCPUIWidgetBuilders {
       if (keepAspectRatio != null) 'keepAspectRatio': keepAspectRatio,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3942,6 +5158,11 @@ class MCPUIWidgetBuilders {
     bool? softWrap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'richText',
@@ -3956,6 +5177,11 @@ class MCPUIWidgetBuilders {
       if (softWrap != null) 'softWrap': softWrap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -3982,6 +5208,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'richTextEditor',
@@ -3994,6 +5225,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4016,6 +5252,11 @@ class MCPUIWidgetBuilders {
     dynamic height,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'rive',
@@ -4030,6 +5271,11 @@ class MCPUIWidgetBuilders {
       if (height != null) 'height': height,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4044,6 +5290,11 @@ class MCPUIWidgetBuilders {
     bool? top,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'safeArea',
@@ -4056,6 +5307,11 @@ class MCPUIWidgetBuilders {
       if (top != null) 'top': top,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4074,6 +5330,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'scrollAnimated',
@@ -4081,6 +5342,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4096,6 +5362,11 @@ class MCPUIWidgetBuilders {
     dynamic children,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'scrollBar',
@@ -4107,6 +5378,11 @@ class MCPUIWidgetBuilders {
       if (children != null) 'children': children,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4133,6 +5409,11 @@ class MCPUIWidgetBuilders {
     String? scrollDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'scrollView',
@@ -4147,6 +5428,11 @@ class MCPUIWidgetBuilders {
       if (scrollDirection != null) 'scrollDirection': scrollDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4155,24 +5441,36 @@ class MCPUIWidgetBuilders {
     String? label,
     required dynamic options,
     String? variant,
+    dynamic labelStyle,
     String? binding,
     dynamic value,
     bool? enabled,
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'segmentedControl',
       if (label != null) 'label': label,
       'options': options,
       if (variant != null) 'variant': variant,
+      if (labelStyle != null) 'labelStyle': labelStyle,
       if (binding != null) 'binding': binding,
       if (value != null) 'value': value,
       if (enabled != null) 'enabled': enabled,
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4195,6 +5493,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'select',
@@ -4215,6 +5518,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4235,6 +5543,11 @@ class MCPUIWidgetBuilders {
     dynamic onClear,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'signature',
@@ -4253,6 +5566,11 @@ class MCPUIWidgetBuilders {
       if (onClear != null) 'onClear': onClear,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4270,6 +5588,11 @@ class MCPUIWidgetBuilders {
     dynamic elevation,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'simpleDialog',
@@ -4285,6 +5608,11 @@ class MCPUIWidgetBuilders {
       if (elevation != null) 'elevation': elevation,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4301,6 +5629,11 @@ class MCPUIWidgetBuilders {
     String? scrollDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'singleChildScrollView',
@@ -4315,6 +5648,11 @@ class MCPUIWidgetBuilders {
       if (scrollDirection != null) 'scrollDirection': scrollDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4325,6 +5663,11 @@ class MCPUIWidgetBuilders {
     dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'sizedBox',
@@ -4333,6 +5676,11 @@ class MCPUIWidgetBuilders {
       if (child != null) 'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4354,6 +5702,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'slider',
@@ -4373,6 +5726,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4395,6 +5753,11 @@ class MCPUIWidgetBuilders {
     dynamic width,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'snackBar',
@@ -4415,6 +5778,11 @@ class MCPUIWidgetBuilders {
       if (width != null) 'width': width,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4423,12 +5791,22 @@ class MCPUIWidgetBuilders {
     num? flex,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'spacer',
       if (flex != null) 'flex': flex,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4461,6 +5839,11 @@ class MCPUIWidgetBuilders {
     String? summaryTo,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'spectrum',
@@ -4488,6 +5871,11 @@ class MCPUIWidgetBuilders {
       if (summaryTo != null) 'summaryTo': summaryTo,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4505,6 +5893,11 @@ class MCPUIWidgetBuilders {
     dynamic collapsible,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'splitter',
@@ -4516,6 +5909,11 @@ class MCPUIWidgetBuilders {
       if (collapsible != null) 'collapsible': collapsible,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4542,6 +5940,11 @@ class MCPUIWidgetBuilders {
     num? frozenColumns,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'spreadsheet',
@@ -4555,6 +5958,11 @@ class MCPUIWidgetBuilders {
       if (frozenColumns != null) 'frozenColumns': frozenColumns,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4567,6 +5975,11 @@ class MCPUIWidgetBuilders {
     String? textDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'stack',
@@ -4577,6 +5990,11 @@ class MCPUIWidgetBuilders {
       if (textDirection != null) 'textDirection': textDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4596,6 +6014,11 @@ class MCPUIWidgetBuilders {
     String? scrollDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'staggeredGrid',
@@ -4609,6 +6032,11 @@ class MCPUIWidgetBuilders {
       if (scrollDirection != null) 'scrollDirection': scrollDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4628,6 +6056,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'stepper',
@@ -4645,6 +6078,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4673,6 +6111,11 @@ class MCPUIWidgetBuilders {
     dynamic onTap,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'tabBar',
@@ -4699,6 +6142,11 @@ class MCPUIWidgetBuilders {
       if (onTap != null) 'onTap': onTap,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4710,6 +6158,11 @@ class MCPUIWidgetBuilders {
     required dynamic children,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'tabBarView',
@@ -4719,6 +6172,11 @@ class MCPUIWidgetBuilders {
       'children': children,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4733,6 +6191,11 @@ class MCPUIWidgetBuilders {
     String? textDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'table',
@@ -4745,6 +6208,11 @@ class MCPUIWidgetBuilders {
       if (textDirection != null) 'textDirection': textDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4764,6 +6232,11 @@ class MCPUIWidgetBuilders {
     String? theme,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'terminal',
@@ -4781,6 +6254,11 @@ class MCPUIWidgetBuilders {
       if (theme != null) 'theme': theme,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4802,6 +6280,11 @@ class MCPUIWidgetBuilders {
     dynamic value,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'text',
@@ -4821,6 +6304,11 @@ class MCPUIWidgetBuilders {
       if (value != null) 'value': value,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4854,6 +6342,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'textInput',
@@ -4881,6 +6374,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4897,6 +6395,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'timeField',
@@ -4911,6 +6414,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4929,6 +6437,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'timePicker',
@@ -4945,6 +6458,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4961,6 +6479,11 @@ class MCPUIWidgetBuilders {
     dynamic lineColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'timeline',
@@ -4973,6 +6496,11 @@ class MCPUIWidgetBuilders {
       if (lineColor != null) 'lineColor': lineColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -4986,6 +6514,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'toggle',
@@ -4997,6 +6530,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5020,6 +6558,11 @@ class MCPUIWidgetBuilders {
     num? waitDuration,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'tooltip',
@@ -5041,6 +6584,11 @@ class MCPUIWidgetBuilders {
       if (waitDuration != null) 'waitDuration': waitDuration,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5056,6 +6604,11 @@ class MCPUIWidgetBuilders {
     required dynamic child,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'transform',
@@ -5069,6 +6622,11 @@ class MCPUIWidgetBuilders {
       'child': child,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5079,7 +6637,7 @@ class MCPUIWidgetBuilders {
     bool? draggable,
     required dynamic data,
     String? childrenKey,
-    num? indentation,
+    dynamic indentation,
     dynamic itemPadding,
     dynamic itemTemplate,
     bool? expandable,
@@ -5097,6 +6655,11 @@ class MCPUIWidgetBuilders {
     dynamic onCollapse,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'tree',
@@ -5123,6 +6686,11 @@ class MCPUIWidgetBuilders {
       if (onCollapse != null) 'onCollapse': onCollapse,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5162,6 +6730,11 @@ class MCPUIWidgetBuilders {
     String? summaryTo,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'trend',
@@ -5195,6 +6768,11 @@ class MCPUIWidgetBuilders {
       if (summaryTo != null) 'summaryTo': summaryTo,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5205,6 +6783,11 @@ class MCPUIWidgetBuilders {
     dynamic slots,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'use',
@@ -5213,6 +6796,11 @@ class MCPUIWidgetBuilders {
       if (slots != null) 'slots': slots,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5225,6 +6813,11 @@ class MCPUIWidgetBuilders {
     num? endIndent,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'verticalDivider',
@@ -5235,6 +6828,11 @@ class MCPUIWidgetBuilders {
       if (endIndent != null) 'endIndent': endIndent,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5251,24 +6849,38 @@ class MCPUIWidgetBuilders {
   /// and still reach its own server.
   static Map<String, dynamic> view({
     required dynamic source,
+    String? route,
     dynamic props,
     dynamic fallback,
     dynamic loading,
     dynamic onError,
     String? theme,
+    String? i18n,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'view',
       'source': source,
+      if (route != null) 'route': route,
       if (props != null) 'props': props,
       if (fallback != null) 'fallback': fallback,
       if (loading != null) 'loading': loading,
       if (onError != null) 'onError': onError,
       if (theme != null) 'theme': theme,
+      if (i18n != null) 'i18n': i18n,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5284,6 +6896,11 @@ class MCPUIWidgetBuilders {
     dynamic children,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'visibility',
@@ -5297,6 +6914,11 @@ class MCPUIWidgetBuilders {
       if (children != null) 'children': children,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5323,6 +6945,11 @@ class MCPUIWidgetBuilders {
     dynamic onChange,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'voiceInput',
@@ -5337,6 +6964,11 @@ class MCPUIWidgetBuilders {
       if (onChange != null) 'onChange': onChange,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5355,6 +6987,11 @@ class MCPUIWidgetBuilders {
     dynamic backgroundColor,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'webView',
@@ -5371,6 +7008,11 @@ class MCPUIWidgetBuilders {
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5388,6 +7030,11 @@ class MCPUIWidgetBuilders {
     String? textDirection,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'wrap',
@@ -5403,6 +7050,11 @@ class MCPUIWidgetBuilders {
       if (textDirection != null) 'textDirection': textDirection,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
@@ -5429,6 +7081,11 @@ class MCPUIWidgetBuilders {
     String? summaryTo,
     dynamic click,
     String? tooltip,
+    dynamic on,
+    bool? delegate,
+    String? offlineBehavior,
+    String? offlineTooltip,
+    dynamic offlineFallback,
   }) {
     return <String, dynamic>{
       'type': 'xyPlot',
@@ -5451,6 +7108,11 @@ class MCPUIWidgetBuilders {
       if (summaryTo != null) 'summaryTo': summaryTo,
       if (click != null) 'click': click,
       if (tooltip != null) 'tooltip': tooltip,
+      if (on != null) 'on': on,
+      if (delegate != null) 'delegate': delegate,
+      if (offlineBehavior != null) 'offlineBehavior': offlineBehavior,
+      if (offlineTooltip != null) 'offlineTooltip': offlineTooltip,
+      if (offlineFallback != null) 'offlineFallback': offlineFallback,
     };
   }
 
